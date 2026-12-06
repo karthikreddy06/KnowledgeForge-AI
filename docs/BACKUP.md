@@ -1,6 +1,6 @@
 # Phase 4 backup and isolated restore
 
-The permanent backup lives under `~/backups/knowledgeforge-ai/`. Use the dated `phase4-*` directory that contains `manifest.json`, `postgres.dump`, the Qdrant snapshots and the Git bundle. The directory is private to the workstation account. The two effective environment files and Compose configuration are private deployment records and belong outside Git.
+The permanent backup lives under `~/backups/knowledgeforge-ai/`. Use the latest verified `closure-*` directory for the final state. The earlier `phase4-*` directory remains available as the isolated restore drill source. Each backup contains `manifest.json`, `postgres.dump`, the Qdrant snapshots and the Git bundle. The directory is private to the workstation account. The two effective environment files and Compose configuration are private deployment records and belong outside Git.
 
 ## Capture and integrity
 

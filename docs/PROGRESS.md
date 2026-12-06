@@ -70,3 +70,9 @@ See [testing and measurements](TESTING.md), [deployment](DEPLOYMENT.md), [backup
 - Reran the frozen 192-case benchmark and verified the original retrieved rankings and answerable outputs. Sampled abstention improved from 1/2 to 2/2 per method, with reranked holdout abstention improving from 4/11 to 9/11.
 - Created a private permanent backup and restored PostgreSQL, all five Qdrant collections, and managed uploads into an isolated workspace. Verified the original identifiers and file hashes and generated a new verified citation against the restored corpus.
 - See [Phase 4 verification](PHASE4.md), [Portfolio](PORTFOLIO.md), [Backup](BACKUP.md) and [Storage](STORAGE.md). No cleanup or remote publication of Phase 4 changes was performed.
+
+# Final closure
+
+- Audited all eight routes and the tracked source, tests, deployment files, screenshots, diagrams and benchmark artifacts. No application changes or benchmark reruns were needed.
+- Reran the local checks with 34 live backend tests, 13 frontend tests, five Chrome end-to-end tests and passing Python lint, ESLint, TypeScript and production build. The native and containerized health endpoints passed.
+- Published Phase 4 CI passed. The final [closure inventory](CLOSURE.md) records the named resources, the cleanup approval boundary and the final backup layout.

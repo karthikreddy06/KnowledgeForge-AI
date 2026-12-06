@@ -1,5 +1,7 @@
 # Backup and cleanup plan
 
+Use the [closure inventory and scoped commands](CLOSURE.md) for current measurements and exact resources. The earlier measurements below describe the original development handoff.
+
 Perform cleanup only after publication is approved and backups pass a restore drill. These are instructions for a later maintenance window. Existing legacy uploads are outside managed storage and require their own backup if you need them.
 
 ## Verify backups

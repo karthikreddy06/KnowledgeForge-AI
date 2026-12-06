@@ -5,15 +5,15 @@
 | Check | Command | Observed |
 | --- | --- | --- |
 | Backend lint | `backend/.venv/bin/python -m ruff check backend tests scripts` | Passed |
-| Backend unit suite | `backend/.venv/bin/python -m pytest -q` | 16 passed, 13 live cases skipped |
-| Backend live suite | `HF_HUB_OFFLINE=1 backend/.venv/bin/python -m pytest --live -q` | 29 passed in 26.96 seconds |
+| Backend unit suite | `backend/.venv/bin/python -m pytest -q` | 21 passed, 13 live cases skipped |
+| Backend live suite | `HF_HUB_OFFLINE=1 backend/.venv/bin/python -m pytest --live -q` | 34 passed in 26.82 seconds |
 | Frontend unit and component tests | `npm --prefix frontend test` | 13 passed |
 | ESLint and TypeScript | `npm --prefix frontend run lint` and `npm --prefix frontend run typecheck` | Passed |
 | Production frontend build | `npm --prefix frontend run build` | Passed |
-| Chrome | `npm --prefix frontend run test:e2e` | 4 passed in 30.7 seconds |
+| Chrome | `npm --prefix frontend run test:e2e` | 5 passed in 29.3 seconds |
 | Dependency consistency | `backend/.venv/bin/python -m pip check` | No broken requirements |
 
-Live cases exercise PostgreSQL, Qdrant, installed models and host Ollama. They verify all eight routes, upload validation, deduplication, reindexing, deletion, three search modes, reranking, SSE, citation interaction, conversation persistence, analytics, local model failure, evaluation rankings, exports and corpus isolation. The live backend suite's warning was from the deliberately unreachable Qdrant test. The CI workflow installs only the lightweight Python dependencies and runs lint and ordinary unit/build checks. GitHub Actions has not yet executed remotely.
+Live cases exercise PostgreSQL, Qdrant, installed models and host Ollama. They verify all eight routes, upload validation, deduplication, reindexing, deletion, three search modes, reranking, SSE, citation interaction, conversation persistence, analytics, local model failure, evaluation rankings, exports and corpus isolation. The live backend suite's warning was from the deliberately unreachable Qdrant test. The CI workflow installs only the lightweight Python dependencies and runs lint and ordinary unit/build checks. The published Phase 4 commit passed both [GitHub Actions jobs](https://github.com/karthikreddy06/KnowledgeForge-AI/actions/runs/47671975800).
 
 ## Measured performance
 

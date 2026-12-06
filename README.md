@@ -81,3 +81,5 @@ Scanned PDFs require OCR before uploading. Chat returns extractive answers, and 
 [Backup procedure](docs/CLEANUP.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Interview preparation](docs/INTERVIEW_PREPARATION.md) · [Project progress](docs/PROGRESS.md)
 
 For post-publication verification, backup restoration and storage measurements, see [Phase 4 verification](docs/PHASE4.md), [Backup](docs/BACKUP.md) and [Storage](docs/STORAGE.md).
+
+[Final closure and local cleanup handoff](docs/CLOSURE.md)

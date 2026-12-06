@@ -2,7 +2,7 @@
 
 ## Published GitHub baseline
 
-At the start, local `main`, `origin/main` and the live remote agreed at `63b2f880ca0448c8b1f1781280e639083091aeea`. Both published CI jobs passed. Chrome decoded all seven published README screenshots, rendered six Mermaid SVG diagrams on the architecture and deployment pages, and the review resolved 40 local references. A pattern scan of the 132 distinct blobs across the three published commits found no confirmed secrets or private uploads. The largest blob was the 661,031-byte benchmark JSON. The Phase 4 commits are local and have no remote CI results. [Published GitHub Actions run](https://github.com/karthikreddy06/KnowledgeForge-AI/actions/runs/47670684520)
+At the start, local `main`, `origin/main` and the live remote agreed at `63b2f880ca0448c8b1f1781280e639083091aeea`. Both published CI jobs passed. Chrome decoded all seven published README screenshots, rendered six Mermaid SVG diagrams on the architecture and deployment pages, and the review resolved 40 local references. A pattern scan of the 132 distinct blobs across the three published commits found no confirmed secrets or private uploads. The largest blob was the 661,031-byte benchmark JSON. The final Phase 4 commit was subsequently published and its backend and frontend CI jobs passed. [Final Phase 4 CI](https://github.com/karthikreddy06/KnowledgeForge-AI/actions/runs/47671975800) · [Baseline CI](https://github.com/karthikreddy06/KnowledgeForge-AI/actions/runs/47670684520)
 
 ## Evidence sufficiency
 
