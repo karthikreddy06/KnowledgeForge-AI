@@ -1,0 +1,2 @@
+# Keep benchmark CSV exports byte-for-byte identical to the API download.
+evaluation/results/*.csv -text whitespace=cr-at-eol
