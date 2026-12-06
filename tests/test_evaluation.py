@@ -96,3 +96,28 @@ def test_evaluation_api_isolation_and_repeatability(live_client):
     assert client.post("/evaluation/runs", json={**options, "generation_sample": 60}).status_code == 422
     with client.app.state.services.db.engine.connect() as connection:
         assert list(connection.scalars(select(revisions.c.version))) == [1]
+
+
+@pytest.mark.live
+def test_evaluation_cancels_without_reporting_a_full_result(live_client):
+    client, _ = live_client
+    response = client.post("/evaluation/runs", json={"generation_sample": 0})
+    assert response.status_code == 202
+    identifier = response.json()["id"]
+    path = f"/evaluation/runs/{identifier}"
+    cancellation = client.post(f"{path}/cancel")
+    assert cancellation.status_code == 202, cancellation.text
+    assert cancellation.json()["status"] == "cancelling"
+    for _ in range(240):
+        status = client.get(path).json()
+        if status["status"] == "cancelled":
+            break
+        time.sleep(0.1)
+    else:
+        pytest.fail("Cancellation did not finish before the test deadline")
+    assert status["completed"] < status["total"]
+    report = client.get(f"{path}/report")
+    if status["completed"]:
+        assert report.json()["completed"] == status["completed"]
+    else:
+        assert report.status_code == 409
