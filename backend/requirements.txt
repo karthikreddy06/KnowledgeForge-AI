@@ -1,0 +1,5 @@
+# Install PyTorch from its CPU index first (see docs/DEPLOYMENT.md).
+-r requirements-core.txt
+torch>=2.6,<3
+sentence-transformers>=6.3,<7
+filelock>=4.3.3,<5

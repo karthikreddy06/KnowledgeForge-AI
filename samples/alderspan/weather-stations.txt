@@ -1,0 +1,6 @@
+Alderspan Observatory | Field Weather Stations
+
+The Juniper Beacon transmits at 14-minute intervals.
+The Juniper Beacon antenna is 12 metres above the platform.
+The Rowan Station weather instrument maintenance window begins at 18:00 UTC on Fridays.
+The Rowan Station inventory custodian is Jalen Orr.

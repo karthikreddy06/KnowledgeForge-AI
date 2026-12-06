@@ -1,0 +1,16 @@
+**
+!backend
+!backend/__init__.py
+!backend/main.py
+!backend/app
+!backend/app/**
+!backend/requirements*.txt
+!evaluation
+!evaluation/dataset
+!evaluation/dataset/*.json
+**/__pycache__
+**/*.pyc
+**/.venv
+**/data
+**/.env*
+**/*.log

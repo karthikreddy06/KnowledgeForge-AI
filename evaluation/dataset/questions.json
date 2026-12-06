@@ -1,0 +1,440 @@
+[
+  {
+    "id": "meridian-01",
+    "category": "exact_keyword",
+    "question": "What does fault tag FB-203 identify at Tern Beacon?",
+    "relevant": {
+      "beacon-fault": 3
+    },
+    "expected_answer": "A blocked Tern Beacon calibration."
+  },
+  {
+    "id": "meridian-02",
+    "category": "exact_keyword",
+    "question": "What is the TF-SLOT-44 reference used for?",
+    "relevant": {
+      "freight-booking": 3
+    },
+    "expected_answer": "Confirming a Tern Freight Annex loading appointment with the east gate desk."
+  },
+  {
+    "id": "meridian-03",
+    "category": "exact_keyword",
+    "question": "Which Cedar Workshop item carries stock code CW-AD-41?",
+    "relevant": {
+      "workshop-parts": 3
+    },
+    "expected_answer": "The spare optical adapter."
+  },
+  {
+    "id": "meridian-04",
+    "category": "exact_keyword",
+    "question": "What must be recorded on form HAL-CAL-08 to lift a Halo Calibration Lab hold?",
+    "relevant": {
+      "lab-clearance": 3,
+      "lab-label": 2
+    },
+    "expected_answer": "Record two consecutive in-tolerance reference readings on the clearance sheet."
+  },
+  {
+    "id": "meridian-05",
+    "category": "exact_keyword",
+    "question": "What item uses the part number HAL-BR-08?",
+    "relevant": {
+      "repair-part": 3
+    },
+    "expected_answer": "The Halo Repair Shop mounting bracket."
+  },
+  {
+    "id": "meridian-06",
+    "category": "exact_keyword",
+    "question": "Which inventory operation uses label LD-STK-68?",
+    "relevant": {
+      "depot-record": 3
+    },
+    "expected_answer": "Lark Supply Depot sleeve stock adjustments."
+  },
+  {
+    "id": "meridian-07",
+    "category": "exact_keyword",
+    "question": "What does the FB-230 fault tag cover?",
+    "relevant": {
+      "desk-fault": 3
+    },
+    "expected_answer": "Label-printer stalls."
+  },
+  {
+    "id": "meridian-08",
+    "category": "semantic_paraphrase",
+    "question": "Where should a reading room visitor's failed access application be kept, and for how long?",
+    "relevant": {
+      "archive-retention": 3
+    },
+    "expected_answer": "The Solace Archive keeps denied reading room requests for 30 days."
+  },
+  {
+    "id": "meridian-09",
+    "category": "semantic_paraphrase",
+    "question": "What happens to the oldest Tern Beacon measurement when a new measurement arrives and its memory is full?",
+    "relevant": {
+      "beacon-buffer": 3
+    },
+    "expected_answer": "The oldest reading is dropped."
+  },
+  {
+    "id": "meridian-10",
+    "category": "semantic_paraphrase",
+    "question": "At Cedar Workshop, who takes charge of fixing equipment when duty coverage is needed?",
+    "relevant": {
+      "workshop-roster": 3
+    },
+    "expected_answer": "Mai Holt."
+  },
+  {
+    "id": "meridian-11",
+    "category": "semantic_paraphrase",
+    "question": "What identifies the physical location of a specimen inside the Mica refrigerated facility?",
+    "relevant": {
+      "cold-key": 3
+    },
+    "expected_answer": "A cubby code identifies the chamber and numbered cubby."
+  },
+  {
+    "id": "meridian-12",
+    "category": "semantic_paraphrase",
+    "question": "Which part of Solace Archive handles someone who wants to consult materials in person, and who runs it?",
+    "relevant": {
+      "archive-owner": 3
+    },
+    "expected_answer": "The Solace Archive reading room, administered by Sana Bell."
+  },
+  {
+    "id": "meridian-13",
+    "category": "semantic_paraphrase",
+    "question": "When can a delayed spare-part repair be taken off hold at Halo Repair Shop?",
+    "relevant": {
+      "repair-hold": 3
+    },
+    "expected_answer": "After the replacement part arrives and the repair lead closes the parts ticket."
+  },
+  {
+    "id": "meridian-14",
+    "category": "semantic_paraphrase",
+    "question": "Who is responsible for the day-to-day weather prediction duty at Lark?",
+    "relevant": {
+      "weather-owner": 3
+    },
+    "expected_answer": "Cora Mehta."
+  },
+  {
+    "id": "meridian-15",
+    "category": "technical",
+    "question": "What does a route lease authorize at Cedar Relay?",
+    "relevant": {
+      "relay-terms": 3
+    },
+    "expected_answer": "It authorizes advertising a link for a limited time."
+  },
+  {
+    "id": "meridian-16",
+    "category": "technical",
+    "question": "What are the components of a folio address?",
+    "relevant": {
+      "archive-lookups": 3
+    },
+    "expected_answer": "A room, a rack, and a tray."
+  },
+  {
+    "id": "meridian-17",
+    "category": "technical",
+    "question": "How does the Mica Catalog chain ledger connect custody events?",
+    "relevant": {
+      "catalog-terms": 3
+    },
+    "expected_answer": "Each custody event links to the previous event's record number."
+  },
+  {
+    "id": "meridian-18",
+    "category": "technical",
+    "question": "How does Lark Weather Station's tipping bucket convert rainfall into records?",
+    "relevant": {
+      "weather-rain": 3
+    },
+    "expected_answer": "It logs one UTC-timestamped pulse per 0.2 millimetres of rain."
+  },
+  {
+    "id": "meridian-19",
+    "category": "technical",
+    "question": "How many slow probes trigger the Cedar Relay latency alert, and at what threshold?",
+    "relevant": {
+      "relay-latency": 3
+    },
+    "expected_answer": "Three consecutive probes at the 220 millisecond alert threshold."
+  },
+  {
+    "id": "meridian-20",
+    "category": "technical",
+    "question": "What information does the Mica Catalog require when entering a chamber excursion?",
+    "relevant": {
+      "catalog-owner": 3,
+      "cold-key": 1
+    },
+    "expected_answer": "Record the affected cubby code."
+  },
+  {
+    "id": "meridian-21",
+    "category": "numerical",
+    "question": "How much shorter is a Tern Beacon broadcast interval during storm mode?",
+    "relevant": {
+      "beacon-interval": 3
+    },
+    "expected_answer": "10 minutes shorter, changing from 14 to 4 minutes."
+  },
+  {
+    "id": "meridian-22",
+    "category": "numerical",
+    "question": "How many non-quarantine crate slots are at the Tern Freight Annex?",
+    "relevant": {
+      "freight-capacity": 3
+    },
+    "expected_answer": "132 slots, after subtracting 12 reserved slots from the total of 144."
+  },
+  {
+    "id": "meridian-23",
+    "category": "numerical",
+    "question": "What temperature limits are allowed in Mica Cold Store chamber B?",
+    "relevant": {
+      "cold-band": 3
+    },
+    "expected_answer": "2 to 6 degrees Celsius inclusive."
+  },
+  {
+    "id": "meridian-24",
+    "category": "numerical",
+    "question": "For how many minutes can the Mica Cold Store controller use its backup battery?",
+    "relevant": {
+      "cold-battery": 3
+    },
+    "expected_answer": "95 minutes."
+  },
+  {
+    "id": "meridian-25",
+    "category": "numerical",
+    "question": "How much longer does the Mica Catalog retain completed reconciliation cases than opened cases?",
+    "relevant": {
+      "catalog-log": 3
+    },
+    "expected_answer": "85 days longer, based on 180 days minus 95 days."
+  },
+  {
+    "id": "meridian-26",
+    "category": "numerical",
+    "question": "How far over the Halo Calibration Lab offset limit is a reading of 1.1 units?",
+    "relevant": {
+      "lab-offset": 3
+    },
+    "expected_answer": "0.3 units above the 0.8-unit limit."
+  },
+  {
+    "id": "meridian-27",
+    "category": "distractor",
+    "question": "Where should an urgent Cedar Relay link failure go, as opposed to a Cedar Workshop repair?",
+    "relevant": {
+      "relay-route": 3,
+      "workshop-roster": 2
+    },
+    "expected_answer": "Send the urgent link failure to Aurora. Cedar Workshop routine repairs go to Copper."
+  },
+  {
+    "id": "meridian-28",
+    "category": "distractor",
+    "question": "Is the Tern Freight Annex routine receiving window on Tuesday at 06:30 UTC?",
+    "relevant": {
+      "freight-hours": 3,
+      "beacon-owner": 1
+    },
+    "expected_answer": "No. Freight receiving is Wednesday from 09:00 to 13:00 UTC. Tuesday at 06:30 UTC is the beacon maintenance desk opening."
+  },
+  {
+    "id": "meridian-29",
+    "category": "distractor",
+    "question": "For Lark Weather Station, what does the 68 figure mean for storm collection?",
+    "relevant": {
+      "weather-storm": 3
+    },
+    "expected_answer": "It is the wind threshold in kilometres per hour, above which storm sample collection begins."
+  },
+  {
+    "id": "meridian-30",
+    "category": "distractor",
+    "question": "How long is a Cedar Relay route lease valid before renewal?",
+    "relevant": {
+      "relay-terms": 3
+    },
+    "expected_answer": "45 minutes."
+  },
+  {
+    "id": "meridian-31",
+    "category": "distractor",
+    "question": "When does Halo Repair Shop accept drop-offs, as opposed to the Halo Calibration Lab's inspection window?",
+    "relevant": {
+      "repair-owner": 3,
+      "lab-owner": 2
+    },
+    "expected_answer": "Repair drop-offs begin Tuesday at 09:00 UTC. The lab inspection window opens Thursday at 09:00 UTC."
+  },
+  {
+    "id": "meridian-32",
+    "category": "ambiguous",
+    "question": "Who is the Cedar on-call lead?",
+    "relevant": {
+      "relay-route": 3,
+      "workshop-roster": 3
+    },
+    "expected_answer": "For network operations, Neal Silva is the relay operator. For equipment repair, Mai Holt leads the workshop."
+  },
+  {
+    "id": "meridian-33",
+    "category": "ambiguous",
+    "question": "When can I bring a shipment to the Tern or Solace intake desk?",
+    "relevant": {
+      "freight-hours": 3,
+      "archive-hours": 3
+    },
+    "expected_answer": "Tern accepts routine freight Wednesday 09:00–13:00 UTC. The Solace Archive accepts scheduled cold transfers Thursday 08:00–11:00 UTC."
+  },
+  {
+    "id": "meridian-34",
+    "category": "ambiguous",
+    "question": "What does the Mica policy say lasts 95?",
+    "relevant": {
+      "cold-battery": 3,
+      "catalog-log": 3
+    },
+    "expected_answer": "The Cold Store backup battery lasts 95 minutes. Opened Catalog reconciliation cases are retained for 95 days."
+  },
+  {
+    "id": "meridian-35",
+    "category": "ambiguous",
+    "question": "Who is the Halo duty supervisor?",
+    "relevant": {
+      "lab-owner": 3,
+      "repair-owner": 3
+    },
+    "expected_answer": "Bo Kline supervises the Calibration Lab. Tessa Quinn supervises the Repair Shop."
+  },
+  {
+    "id": "meridian-36",
+    "category": "ambiguous",
+    "question": "Which arrangement lasts 45 at Cedar?",
+    "relevant": {
+      "relay-terms": 3,
+      "workshop-recovery": 3
+    },
+    "expected_answer": "The Cedar Relay route lease expires in 45 minutes. The Cedar Workshop equipment loan period is 45 days."
+  },
+  {
+    "id": "meridian-37",
+    "category": "multi_evidence",
+    "question": "What fault tag and maintenance owner should be recorded for a blocked Tern Beacon calibration?",
+    "relevant": {
+      "beacon-fault": 3,
+      "beacon-owner": 3
+    },
+    "expected_answer": "Use fault tag FB-203 and record Inez Moss as the maintenance owner."
+  },
+  {
+    "id": "meridian-38",
+    "category": "multi_evidence",
+    "question": "For a Tern Freight Annex transfer to Solace Archive, which signatures are required and when and where can it arrive?",
+    "relevant": {
+      "freight-transfer": 3,
+      "archive-hours": 3
+    },
+    "expected_answer": "Use the dispatcher's and receiver's signatures, arrange an appointment, and arrive at Dock 3 on Thursday 08:00–11:00 UTC."
+  },
+  {
+    "id": "meridian-39",
+    "category": "multi_evidence",
+    "question": "To switch Cedar Relay to its backup route, who must approve the change card and what identifier must it include?",
+    "relevant": {
+      "relay-change": 3,
+      "desk-approval": 3
+    },
+    "expected_answer": "One duty supervisor must sign the change card and the active route lease identifier must be attached."
+  },
+  {
+    "id": "meridian-40",
+    "category": "multi_evidence",
+    "question": "At what wind speed does Lark Weather Station start storm collection, and where can the collection sleeves be obtained?",
+    "relevant": {
+      "weather-storm": 3,
+      "depot-sleeves": 3
+    },
+    "expected_answer": "When wind exceeds 68 kilometres per hour, collect samples with sealed sleeves from Lark Supply Depot cabinet C2."
+  },
+  {
+    "id": "meridian-41",
+    "category": "multi_evidence",
+    "question": "Which queue receives a Mica Cold Store chamber alert and what must its Mica Catalog excursion record identify?",
+    "relevant": {
+      "cold-watch": 3,
+      "catalog-owner": 3,
+      "cold-key": 1
+    },
+    "expected_answer": "Send the alert to the Indigo queue and log the affected cubby code in the Mica Catalog."
+  },
+  {
+    "id": "meridian-42",
+    "category": "multi_evidence",
+    "question": "At Halo Calibration Lab, which reference offset puts an instrument on hold and how can the hold be removed?",
+    "relevant": {
+      "lab-offset": 3,
+      "lab-clearance": 3,
+      "lab-label": 1
+    },
+    "expected_answer": "An offset above 0.8 units triggers a hold. Removal requires two consecutive in-tolerance reference readings recorded on the clearance sheet."
+  },
+  {
+    "id": "meridian-43",
+    "category": "unanswerable",
+    "question": "What is the Tern Beacon peak power consumption in watts?",
+    "relevant": {},
+    "expected_answer": null
+  },
+  {
+    "id": "meridian-44",
+    "category": "unanswerable",
+    "question": "What is the Tern Freight Annex fee for Wednesday receiving?",
+    "relevant": {},
+    "expected_answer": null
+  },
+  {
+    "id": "meridian-45",
+    "category": "unanswerable",
+    "question": "Which weekday does the Solace Archive reading room open to visitors?",
+    "relevant": {},
+    "expected_answer": null
+  },
+  {
+    "id": "meridian-46",
+    "category": "unanswerable",
+    "question": "What is the Cedar Relay backup route lease's renewal fee?",
+    "relevant": {},
+    "expected_answer": null
+  },
+  {
+    "id": "meridian-47",
+    "category": "unanswerable",
+    "question": "Who is the evening Mica Cold Store watchkeeper on Thursday?",
+    "relevant": {},
+    "expected_answer": null
+  },
+  {
+    "id": "meridian-48",
+    "category": "unanswerable",
+    "question": "What torque is required to tighten the four screws in kit HAL-BR-08?",
+    "relevant": {},
+    "expected_answer": null
+  }
+]

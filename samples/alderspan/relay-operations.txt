@@ -1,0 +1,6 @@
+Alderspan Observatory | Alder Relay Operations
+
+The Alder Relay emergency access code is KF-RL-704.
+The Alder Relay battery inspection is scheduled for 06:40 UTC every Tuesday.
+The Alder Relay maintenance owner is Mira Venn.
+The Alder Relay backup power system uses a cobalt-blue flywheel rated for 36 minutes.

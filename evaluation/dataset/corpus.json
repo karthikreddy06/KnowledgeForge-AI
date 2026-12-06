@@ -1,0 +1,270 @@
+{
+  "title": "Meridian Observatory Network",
+  "version": "1.0",
+  "documents": [
+    {
+      "id": "tern-beacon",
+      "title": "Tern Beacon maintenance handbook",
+      "passages": [
+        {
+          "id": "beacon-interval",
+          "text": "Tern Beacon broadcasts one status frame every 14 minutes in normal mode. Storm mode shortens the Tern Beacon transmission interval to four minutes."
+        },
+        {
+          "id": "beacon-buffer",
+          "text": "The Tern Beacon telemetry buffer retains up to 180 readings. Once full, the buffer drops the earliest reading when a new reading arrives."
+        },
+        {
+          "id": "beacon-owner",
+          "text": "Inez Moss is the Tern Beacon maintenance owner. The Tern Beacon maintenance desk opens at 06:30 UTC on Tuesday."
+        },
+        {
+          "id": "beacon-fault",
+          "text": "A blocked Tern Beacon calibration must be logged under fault tag FB-203. Assign the fault to the Aurora queue with the affected sensor identifier."
+        }
+      ]
+    },
+    {
+      "id": "tern-freight",
+      "title": "Tern Freight Annex receiving guide",
+      "passages": [
+        {
+          "id": "freight-hours",
+          "text": "The Tern Freight Annex receives routine deliveries on Wednesday from 09:00 to 13:00 UTC. Arrive at the east gate for routine freight receiving."
+        },
+        {
+          "id": "freight-capacity",
+          "text": "The Tern Freight Annex holds 144 crates in total. The published total includes 12 quarantine slots, which are reserved for damaged seals."
+        },
+        {
+          "id": "freight-booking",
+          "text": "The Tern Freight Annex loading appointment reference is TF-SLOT-44. Quote TF-SLOT-44 when asking the east gate desk to confirm an existing booking."
+        },
+        {
+          "id": "freight-transfer",
+          "text": "For a transfer from the Tern Freight Annex to the Solace Archive, prepare a transfer slip with the dispatcher's and receiver's signatures. Keep the signed copy at the east gate."
+        }
+      ]
+    },
+    {
+      "id": "solace-archive",
+      "title": "Solace Archive intake and access charter",
+      "passages": [
+        {
+          "id": "archive-hours",
+          "text": "The Solace Archive accepts cold storage transfers at Dock 3 from 08:00 to 11:00 UTC on Thursday. Transfers require a receiving appointment before arrival."
+        },
+        {
+          "id": "archive-lookups",
+          "text": "Solace Archive inventory lookups use a shelf locator called a folio address. A folio address identifies a room, a rack, and a tray."
+        },
+        {
+          "id": "archive-owner",
+          "text": "Ravi Sen is the Solace Archive intake owner. The Solace Archive reading room is administered by Sana Bell."
+        },
+        {
+          "id": "archive-retention",
+          "text": "The Solace Archive retains denied reading room requests for 30 days. Approved reading room requests remain in the register for 90 days."
+        }
+      ]
+    },
+    {
+      "id": "cedar-relay",
+      "title": "Cedar Relay network procedures",
+      "passages": [
+        {
+          "id": "relay-route",
+          "text": "Cedar Relay routes urgent link-failure tickets to the Aurora queue. The Cedar Relay on-call network operator is Neal Silva."
+        },
+        {
+          "id": "relay-terms",
+          "text": "The Cedar Relay route lease is a time-limited permission to advertise a link. A route lease expires after 45 minutes unless renewed."
+        },
+        {
+          "id": "relay-latency",
+          "text": "The Cedar Relay latency alert threshold is 220 milliseconds measured over three consecutive probes. A single slow probe does not trigger the alert."
+        },
+        {
+          "id": "relay-change",
+          "text": "Switching Cedar Relay to its backup route requires an approved change card. Attach the active route lease identifier to the card before switching."
+        }
+      ]
+    },
+    {
+      "id": "cedar-workshop",
+      "title": "Cedar Workshop equipment handling",
+      "passages": [
+        {
+          "id": "workshop-hours",
+          "text": "Cedar Workshop accepts equipment at the west bench from 06:30 to 10:30 UTC on Tuesdays. Incoming equipment must carry a repair intake label."
+        },
+        {
+          "id": "workshop-roster",
+          "text": "Mai Holt is the Cedar Workshop on-call repair lead. Cedar Workshop routes routine repair tickets to the Copper queue."
+        },
+        {
+          "id": "workshop-parts",
+          "text": "Cedar Workshop lists spare optical adapters under stock code CW-AD-41. The adapter is packed with one dust cap."
+        },
+        {
+          "id": "workshop-recovery",
+          "text": "The Cedar Workshop equipment loan period is 45 days. Return borrowed equipment to the west bench before the loan period ends."
+        }
+      ]
+    },
+    {
+      "id": "lark-weather",
+      "title": "Lark Weather Station observer handbook",
+      "passages": [
+        {
+          "id": "weather-rain",
+          "text": "The Lark Weather Station tipping bucket logs one pulse per 0.2 millimetres of rainfall. Each pulse records a timestamp in UTC."
+        },
+        {
+          "id": "weather-storm",
+          "text": "Lark Weather Station begins storm sample collection when wind exceeds 68 kilometres per hour. Store each storm sample in a sealed field sleeve."
+        },
+        {
+          "id": "weather-owner",
+          "text": "Cora Mehta is the Lark Weather Station duty forecaster. Reed Lai covers the instrument bay on weekends."
+        },
+        {
+          "id": "weather-cycle",
+          "text": "The Lark Weather Station temperature sensor is inspected every 14 days. The inspection window opens at 15:00 UTC on Friday."
+        }
+      ]
+    },
+    {
+      "id": "lark-depot",
+      "title": "Lark Supply Depot stock and dispatch",
+      "passages": [
+        {
+          "id": "depot-sleeves",
+          "text": "Lark Supply Depot issues sealed field sleeves from cabinet C2 for Lark Weather Station storm collection. A box contains 20 sleeves."
+        },
+        {
+          "id": "depot-capacity",
+          "text": "The Lark Supply Depot west cabinet holds 68 field sleeves. The east cabinet is reserved for instruments."
+        },
+        {
+          "id": "depot-record",
+          "text": "Lark Supply Depot records sleeve stock adjustments under label LD-STK-68. The same form captures the count before the adjustment."
+        },
+        {
+          "id": "depot-schedule",
+          "text": "Lark Supply Depot dispatches stock every Monday at 15:00 UTC. Jo Ellery handles depot dispatch."
+        }
+      ]
+    },
+    {
+      "id": "mica-storage",
+      "title": "Mica Cold Store operating standard",
+      "passages": [
+        {
+          "id": "cold-band",
+          "text": "The Mica Cold Store maintains chamber B between 2 and 6 degrees Celsius inclusive. The Mica Cold Store triggers a temperature alert after 12 consecutive minutes outside that band."
+        },
+        {
+          "id": "cold-battery",
+          "text": "The Mica Cold Store controller runs for 95 minutes on its backup battery. The controller records a battery start timestamp."
+        },
+        {
+          "id": "cold-key",
+          "text": "The Mica Cold Store specimen retrieval key is a cubby code. A cubby code names one chamber and one numbered cubby."
+        },
+        {
+          "id": "cold-watch",
+          "text": "The Mica Cold Store sends chamber alerts to the Indigo queue. The chamber watchkeeper is Theo Noor."
+        }
+      ]
+    },
+    {
+      "id": "mica-catalog",
+      "title": "Mica Catalog identifiers and logging",
+      "passages": [
+        {
+          "id": "catalog-owner",
+          "text": "Lina Duarte administers the Mica Catalog. The Mica Catalog record for a chamber excursion must name the affected cubby code."
+        },
+        {
+          "id": "catalog-terms",
+          "text": "The Mica Catalog calls its transfer reconciliation register the chain ledger. The chain ledger ties each custody event to the previous event's record number."
+        },
+        {
+          "id": "catalog-log",
+          "text": "The Mica Catalog retains opened reconciliation cases for 95 days. Completed reconciliation cases are retained for 180 days."
+        },
+        {
+          "id": "catalog-digest",
+          "text": "The Mica Catalog sends its weekly reconciliation digest to the Indigo queue on Friday at 12:00 UTC."
+        }
+      ]
+    },
+    {
+      "id": "halo-calibration",
+      "title": "Halo Calibration Lab quality protocol",
+      "passages": [
+        {
+          "id": "lab-offset",
+          "text": "Halo Calibration Lab treats a reference offset above 0.8 units as out of tolerance. Instruments above that offset must be placed on calibration hold."
+        },
+        {
+          "id": "lab-clearance",
+          "text": "The Halo Calibration Lab can remove a calibration hold only after two consecutive in-tolerance reference readings. Record both readings on the clearance sheet."
+        },
+        {
+          "id": "lab-owner",
+          "text": "Bo Kline is the Halo Calibration Lab duty supervisor. The lab's planned inspection window opens at 09:00 UTC on Thursday."
+        },
+        {
+          "id": "lab-label",
+          "text": "The Halo Calibration Lab clearance sheet carries form identifier HAL-CAL-08. The supervisor keeps the completed sheet in the instrument folder."
+        }
+      ]
+    },
+    {
+      "id": "halo-repair",
+      "title": "Halo Repair Shop service policy",
+      "passages": [
+        {
+          "id": "repair-turnaround",
+          "text": "Halo Repair Shop targets a turnaround of two working days for routine instrument repair. Priority jobs are scheduled separately after intake."
+        },
+        {
+          "id": "repair-hold",
+          "text": "Halo Repair Shop releases a parts hold when the replacement part arrives and the repair lead closes the parts ticket. A parts hold does not authorize instrument use."
+        },
+        {
+          "id": "repair-owner",
+          "text": "Tessa Quinn is the Halo Repair Shop duty supervisor. The shop takes repair drop-offs at 09:00 UTC on Tuesday."
+        },
+        {
+          "id": "repair-part",
+          "text": "Halo Repair Shop stocks the mounting bracket under part number HAL-BR-08. A spare bracket kit contains one bracket and four screws."
+        }
+      ]
+    },
+    {
+      "id": "meridian-desk",
+      "title": "Meridian Operations Desk governance",
+      "passages": [
+        {
+          "id": "desk-approval",
+          "text": "The Meridian Operations Desk requires one duty supervisor to sign a change card before a backup route switch. Add the supervisor's initials to the signed card."
+        },
+        {
+          "id": "desk-fault",
+          "text": "The Meridian Operations Desk uses fault tag FB-230 for label-printer stalls. Send blocked observatory supply labels to the Copper queue."
+        },
+        {
+          "id": "desk-retention",
+          "text": "The Meridian Operations Desk retains closed routing tickets for 180 days. Open routing tickets remain visible until they are closed."
+        },
+        {
+          "id": "desk-queue",
+          "text": "The Meridian Operations Desk sends weekly maintenance rosters to the Aurora queue on Monday at 09:00 UTC."
+        }
+      ]
+    }
+  ]
+}
