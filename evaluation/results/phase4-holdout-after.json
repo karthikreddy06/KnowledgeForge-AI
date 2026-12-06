@@ -1,0 +1,1310 @@
+{
+  "dataset": {
+    "title": "Meridian Observatory Network",
+    "version": "1.0",
+    "digest": "80dff0479f8888fda83c4f1101003e83c264dcf2b624d6f8a69bc6cb03ce813e",
+    "documents": 12,
+    "passages": 48,
+    "questions": 15,
+    "answerable": 4,
+    "categories": {
+      "unanswerable": 11,
+      "semantic_paraphrase": 2,
+      "distractor": 1,
+      "multi_evidence": 1
+    }
+  },
+  "configuration": "hybrid_reranked",
+  "top_k": 5,
+  "summary": {
+    "configuration": "hybrid_reranked",
+    "questions": 15,
+    "answerable": 4,
+    "unanswerable": 11,
+    "precision_at_k": 0.25,
+    "recall_at_k": 1.0,
+    "hit_rate_at_k": 1.0,
+    "mrr_at_k": 0.875,
+    "ndcg_at_k": 0.907732,
+    "retrieval_ms": 1065.537333,
+    "rerank_ms": 463.985333,
+    "response_ms": 1962.666,
+    "generation_ms": 4430.833333,
+    "generation_attempts": 15,
+    "generation_errors": 0,
+    "ollama_calls": 3,
+    "citation_reference_validity": 1.0,
+    "valid_references": 3,
+    "invalid_references": 0,
+    "evidence_coverage": 0.25,
+    "unanswerable_generation_attempts": 11,
+    "unanswerable_abstention": 0.818182,
+    "unanswerable_empty_retrieval": 0.0
+  },
+  "rows": [
+    {
+      "configuration": "hybrid_reranked",
+      "question_id": "holdout-01",
+      "category": "unanswerable",
+      "question": "What lubricant grade does the Tern Beacon maintenance owner specify for the rotating assembly?",
+      "expected_answer": null,
+      "expected": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "passage_id": "beacon-owner",
+          "document": "Tern Beacon maintenance handbook",
+          "text": "Inez Moss is the Tern Beacon maintenance owner. The Tern Beacon maintenance desk opens at 06:30 UTC on Tuesday.",
+          "semantic_score": 0.27773637,
+          "keyword_score": 14.309764089532015,
+          "rrf_score": 0.032266458495966696,
+          "rerank_score": -1.850691556930542
+        },
+        {
+          "rank": 2,
+          "passage_id": "beacon-buffer",
+          "document": "Tern Beacon maintenance handbook",
+          "text": "The Tern Beacon telemetry buffer retains up to 180 readings. Once full, the buffer drops the earliest reading when a new reading arrives.",
+          "semantic_score": null,
+          "keyword_score": 4.195911696648197,
+          "rrf_score": 0.015873015873015872,
+          "rerank_score": -5.044930458068848
+        },
+        {
+          "rank": 3,
+          "passage_id": "beacon-fault",
+          "document": "Tern Beacon maintenance handbook",
+          "text": "A blocked Tern Beacon calibration must be logged under fault tag FB-203. Assign the fault to the Aurora queue with the affected sensor identifier.",
+          "semantic_score": 0.2564349,
+          "keyword_score": 4.1126678916905846,
+          "rrf_score": 0.03055037313432836,
+          "rerank_score": -6.367079257965088
+        },
+        {
+          "rank": 4,
+          "passage_id": "beacon-interval",
+          "document": "Tern Beacon maintenance handbook",
+          "text": "Tern Beacon broadcasts one status frame every 14 minutes in normal mode. Storm mode shortens the Tern Beacon transmission interval to four minutes.",
+          "semantic_score": 0.25978157,
+          "keyword_score": 6.04293959590826,
+          "rrf_score": 0.03128054740957967,
+          "rerank_score": -6.665817737579346
+        },
+        {
+          "rank": 5,
+          "passage_id": "freight-capacity",
+          "document": "Tern Freight Annex receiving guide",
+          "text": "The Tern Freight Annex holds 144 crates in total. The published total includes 12 quarantine slots, which are reserved for damaged seals.",
+          "semantic_score": null,
+          "keyword_score": 1.7975580033654346,
+          "rrf_score": 0.014705882352941176,
+          "rerank_score": -7.404661178588867
+        }
+      ],
+      "metrics": null,
+      "timings": {
+        "semantic_ms": 6639.55,
+        "keyword_ms": 12.31,
+        "fusion_ms": 0.06,
+        "rerank_ms": 459.62,
+        "retrieval_ms": 7118.32,
+        "generation_ms": null
+      },
+      "answer": {
+        "text": "The answer cannot be determined from the uploaded documents.",
+        "abstained": true,
+        "valid_references": 0,
+        "invalid_references": 0,
+        "invalid_reference_details": [],
+        "evidence_coverage": null,
+        "citation_passage_ids": [],
+        "response_ms": 7215.32,
+        "generation_ms": null
+      }
+    },
+    {
+      "configuration": "hybrid_reranked",
+      "question_id": "holdout-02",
+      "category": "unanswerable",
+      "question": "How much weight can a single crate placed in a quarantine slot at the Tern Freight Annex carry?",
+      "expected_answer": null,
+      "expected": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "passage_id": "freight-capacity",
+          "document": "Tern Freight Annex receiving guide",
+          "text": "The Tern Freight Annex holds 144 crates in total. The published total includes 12 quarantine slots, which are reserved for damaged seals.",
+          "semantic_score": 0.65763116,
+          "keyword_score": 10.627626811609428,
+          "rrf_score": 0.03278688524590164,
+          "rerank_score": 6.061634063720703
+        },
+        {
+          "rank": 2,
+          "passage_id": "freight-booking",
+          "document": "Tern Freight Annex receiving guide",
+          "text": "The Tern Freight Annex loading appointment reference is TF-SLOT-44. Quote TF-SLOT-44 when asking the east gate desk to confirm an existing booking.",
+          "semantic_score": 0.3579415,
+          "keyword_score": 6.76763192935538,
+          "rrf_score": 0.03200204813108039,
+          "rerank_score": -2.2163259983062744
+        },
+        {
+          "rank": 3,
+          "passage_id": "freight-hours",
+          "document": "Tern Freight Annex receiving guide",
+          "text": "The Tern Freight Annex receives routine deliveries on Wednesday from 09:00 to 13:00 UTC. Arrive at the east gate for routine freight receiving.",
+          "semantic_score": 0.25230095,
+          "keyword_score": 7.439842966239462,
+          "rrf_score": 0.03128054740957967,
+          "rerank_score": -4.146792411804199
+        },
+        {
+          "rank": 4,
+          "passage_id": "freight-transfer",
+          "document": "Tern Freight Annex receiving guide",
+          "text": "For a transfer from the Tern Freight Annex to the Solace Archive, prepare a transfer slip with the dispatcher's and receiver's signatures. Keep the signed copy at the east gate.",
+          "semantic_score": 0.26905516,
+          "keyword_score": 5.608891889927087,
+          "rrf_score": 0.03125,
+          "rerank_score": -4.903973579406738
+        },
+        {
+          "rank": 5,
+          "passage_id": "beacon-owner",
+          "document": "Tern Beacon maintenance handbook",
+          "text": "Inez Moss is the Tern Beacon maintenance owner. The Tern Beacon maintenance desk opens at 06:30 UTC on Tuesday.",
+          "semantic_score": null,
+          "keyword_score": 2.6524175569540698,
+          "rrf_score": 0.014705882352941176,
+          "rerank_score": -9.356167793273926
+        }
+      ],
+      "metrics": null,
+      "timings": {
+        "semantic_ms": 27.87,
+        "keyword_ms": 2.42,
+        "fusion_ms": 0.06,
+        "rerank_ms": 236.12,
+        "retrieval_ms": 273.21,
+        "generation_ms": null
+      },
+      "answer": {
+        "text": "The answer cannot be determined from the uploaded documents.",
+        "abstained": true,
+        "valid_references": 0,
+        "invalid_references": 0,
+        "invalid_reference_details": [],
+        "evidence_coverage": null,
+        "citation_passage_ids": [],
+        "response_ms": 275.21,
+        "generation_ms": null
+      }
+    },
+    {
+      "configuration": "hybrid_reranked",
+      "question_id": "holdout-03",
+      "category": "unanswerable",
+      "question": "What phone number should a courier use to book a Thursday cold storage transfer at Solace Archive Dock 3?",
+      "expected_answer": null,
+      "expected": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "passage_id": "archive-hours",
+          "document": "Solace Archive intake and access charter",
+          "text": "The Solace Archive accepts cold storage transfers at Dock 3 from 08:00 to 11:00 UTC on Thursday. Transfers require a receiving appointment before arrival.",
+          "semantic_score": 0.6327036,
+          "keyword_score": 19.899261073511987,
+          "rrf_score": 0.03278688524590164,
+          "rerank_score": 6.168313503265381
+        },
+        {
+          "rank": 2,
+          "passage_id": "freight-transfer",
+          "document": "Tern Freight Annex receiving guide",
+          "text": "For a transfer from the Tern Freight Annex to the Solace Archive, prepare a transfer slip with the dispatcher's and receiver's signatures. Keep the signed copy at the east gate.",
+          "semantic_score": 0.51940405,
+          "keyword_score": 7.709694114084375,
+          "rrf_score": 0.03225806451612903,
+          "rerank_score": -2.580833911895752
+        },
+        {
+          "rank": 3,
+          "passage_id": "archive-lookups",
+          "document": "Solace Archive intake and access charter",
+          "text": "Solace Archive inventory lookups use a shelf locator called a folio address. A folio address identifies a room, a rack, and a tray.",
+          "semantic_score": 0.4097218,
+          "keyword_score": 7.544098852825911,
+          "rrf_score": 0.031746031746031744,
+          "rerank_score": -5.975171089172363
+        },
+        {
+          "rank": 4,
+          "passage_id": "archive-retention",
+          "document": "Solace Archive intake and access charter",
+          "text": "The Solace Archive retains denied reading room requests for 30 days. Approved reading room requests remain in the register for 90 days.",
+          "semantic_score": 0.3302067,
+          "keyword_score": 4.527436342492579,
+          "rrf_score": 0.03007688828584351,
+          "rerank_score": -6.730747222900391
+        },
+        {
+          "rank": 5,
+          "passage_id": "archive-owner",
+          "document": "Solace Archive intake and access charter",
+          "text": "Ravi Sen is the Solace Archive intake owner. The Solace Archive reading room is administered by Sana Bell.",
+          "semantic_score": 0.37578216,
+          "keyword_score": 6.890587092533376,
+          "rrf_score": 0.03125,
+          "rerank_score": -7.05832576751709
+        }
+      ],
+      "metrics": null,
+      "timings": {
+        "semantic_ms": 29.32,
+        "keyword_ms": 2.52,
+        "fusion_ms": 0.08,
+        "rerank_ms": 239.74,
+        "retrieval_ms": 278.94,
+        "generation_ms": null
+      },
+      "answer": {
+        "text": "The answer cannot be determined from the uploaded documents.",
+        "abstained": true,
+        "valid_references": 0,
+        "invalid_references": 0,
+        "invalid_reference_details": [],
+        "evidence_coverage": null,
+        "citation_passage_ids": [],
+        "response_ms": 281.16,
+        "generation_ms": null
+      }
+    },
+    {
+      "configuration": "hybrid_reranked",
+      "question_id": "holdout-04",
+      "category": "unanswerable",
+      "question": "How many seconds apart are the consecutive Cedar Relay latency probes?",
+      "expected_answer": null,
+      "expected": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "passage_id": "relay-latency",
+          "document": "Cedar Relay network procedures",
+          "text": "The Cedar Relay latency alert threshold is 220 milliseconds measured over three consecutive probes. A single slow probe does not trigger the alert.",
+          "semantic_score": 0.7875563,
+          "keyword_score": 14.473934471397135,
+          "rrf_score": 0.03278688524590164,
+          "rerank_score": 6.91546106338501
+        },
+        {
+          "rank": 2,
+          "passage_id": "relay-terms",
+          "document": "Cedar Relay network procedures",
+          "text": "The Cedar Relay route lease is a time-limited permission to advertise a link. A route lease expires after 45 minutes unless renewed.",
+          "semantic_score": 0.4569931,
+          "keyword_score": 4.282594966360407,
+          "rrf_score": 0.03200204813108039,
+          "rerank_score": -2.580171823501587
+        },
+        {
+          "rank": 3,
+          "passage_id": "relay-route",
+          "document": "Cedar Relay network procedures",
+          "text": "Cedar Relay routes urgent link-failure tickets to the Aurora queue. The Cedar Relay on-call network operator is Neal Silva.",
+          "semantic_score": 0.41587394,
+          "keyword_score": 6.417064479349538,
+          "rrf_score": 0.031754032258064516,
+          "rerank_score": -6.635288715362549
+        },
+        {
+          "rank": 4,
+          "passage_id": "relay-change",
+          "document": "Cedar Relay network procedures",
+          "text": "Switching Cedar Relay to its backup route requires an approved change card. Attach the active route lease identifier to the card before switching.",
+          "semantic_score": 0.38658378,
+          "keyword_score": 4.195911696648197,
+          "rrf_score": 0.031009615384615385,
+          "rerank_score": -7.972693920135498
+        },
+        {
+          "rank": 5,
+          "passage_id": "workshop-recovery",
+          "document": "Cedar Workshop equipment handling",
+          "text": "The Cedar Workshop equipment loan period is 45 days. Return borrowed equipment to the west bench before the loan period ends.",
+          "semantic_score": 0.3584023,
+          "keyword_score": 1.8354770940170224,
+          "rrf_score": 0.02964426877470356,
+          "rerank_score": -9.323793411254883
+        }
+      ],
+      "metrics": null,
+      "timings": {
+        "semantic_ms": 28.87,
+        "keyword_ms": 1.99,
+        "fusion_ms": 0.05,
+        "rerank_ms": 154.02,
+        "retrieval_ms": 190.7,
+        "generation_ms": null
+      },
+      "answer": {
+        "text": "The answer cannot be determined from the uploaded documents.",
+        "abstained": true,
+        "valid_references": 0,
+        "invalid_references": 0,
+        "invalid_reference_details": [],
+        "evidence_coverage": null,
+        "citation_passage_ids": [],
+        "response_ms": 194.48,
+        "generation_ms": null
+      }
+    },
+    {
+      "configuration": "hybrid_reranked",
+      "question_id": "holdout-05",
+      "category": "unanswerable",
+      "question": "For the Cedar Workshop's spare optical adapter, what is the diameter of the dust cap?",
+      "expected_answer": null,
+      "expected": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "passage_id": "workshop-parts",
+          "document": "Cedar Workshop equipment handling",
+          "text": "Cedar Workshop lists spare optical adapters under stock code CW-AD-41. The adapter is packed with one dust cap.",
+          "semantic_score": 0.6034037,
+          "keyword_score": 24.957474624971127,
+          "rrf_score": 0.03278688524590164,
+          "rerank_score": 5.564177989959717
+        },
+        {
+          "rank": 2,
+          "passage_id": "workshop-hours",
+          "document": "Cedar Workshop equipment handling",
+          "text": "Cedar Workshop accepts equipment at the west bench from 06:30 to 10:30 UTC on Tuesdays. Incoming equipment must carry a repair intake label.",
+          "semantic_score": null,
+          "keyword_score": 4.032662824405029,
+          "rrf_score": 0.015625,
+          "rerank_score": -5.370258331298828
+        },
+        {
+          "rank": 3,
+          "passage_id": "workshop-recovery",
+          "document": "Cedar Workshop equipment handling",
+          "text": "The Cedar Workshop equipment loan period is 45 days. Return borrowed equipment to the west bench before the loan period ends.",
+          "semantic_score": null,
+          "keyword_score": 4.372935365084353,
+          "rrf_score": 0.015873015873015872,
+          "rerank_score": -6.164624214172363
+        },
+        {
+          "rank": 4,
+          "passage_id": "workshop-roster",
+          "document": "Cedar Workshop equipment handling",
+          "text": "Mai Holt is the Cedar Workshop on-call repair lead. Cedar Workshop routes routine repair tickets to the Copper queue.",
+          "semantic_score": null,
+          "keyword_score": 6.417064479349538,
+          "rrf_score": 0.016129032258064516,
+          "rerank_score": -6.320004940032959
+        },
+        {
+          "rank": 5,
+          "passage_id": "relay-latency",
+          "document": "Cedar Relay network procedures",
+          "text": "The Cedar Relay latency alert threshold is 220 milliseconds measured over three consecutive probes. A single slow probe does not trigger the alert.",
+          "semantic_score": null,
+          "keyword_score": 1.761173940325849,
+          "rrf_score": 0.014492753623188406,
+          "rerank_score": -8.635190963745117
+        }
+      ],
+      "metrics": null,
+      "timings": {
+        "semantic_ms": 34.39,
+        "keyword_ms": 1.34,
+        "fusion_ms": 0.03,
+        "rerank_ms": 161.03,
+        "retrieval_ms": 202.54,
+        "generation_ms": null
+      },
+      "answer": {
+        "text": "The answer cannot be determined from the uploaded documents.",
+        "abstained": true,
+        "valid_references": 0,
+        "invalid_references": 0,
+        "invalid_reference_details": [],
+        "evidence_coverage": null,
+        "citation_passage_ids": [],
+        "response_ms": 205.26,
+        "generation_ms": null
+      }
+    },
+    {
+      "configuration": "hybrid_reranked",
+      "question_id": "holdout-06",
+      "category": "unanswerable",
+      "question": "Which chemical preservative should be added to a field sleeve used for storm samples at Lark Weather Station?",
+      "expected_answer": null,
+      "expected": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "passage_id": "weather-storm",
+          "document": "Lark Weather Station observer handbook",
+          "text": "Lark Weather Station begins storm sample collection when wind exceeds 68 kilometres per hour. Store each storm sample in a sealed field sleeve.",
+          "semantic_score": 0.5171748,
+          "keyword_score": 15.928680086376982,
+          "rrf_score": 0.03278688524590164,
+          "rerank_score": 2.0167973041534424
+        },
+        {
+          "rank": 2,
+          "passage_id": "depot-sleeves",
+          "document": "Lark Supply Depot stock and dispatch",
+          "text": "Lark Supply Depot issues sealed field sleeves from cabinet C2 for Lark Weather Station storm collection. A box contains 20 sleeves.",
+          "semantic_score": 0.48461503,
+          "keyword_score": 12.893151909754705,
+          "rrf_score": 0.03225806451612903,
+          "rerank_score": 1.268778681755066
+        },
+        {
+          "rank": 3,
+          "passage_id": "depot-capacity",
+          "document": "Lark Supply Depot stock and dispatch",
+          "text": "The Lark Supply Depot west cabinet holds 68 field sleeves. The east cabinet is reserved for instruments.",
+          "semantic_score": 0.31032568,
+          "keyword_score": 5.094121354819071,
+          "rrf_score": 0.03007688828584351,
+          "rerank_score": -2.4884397983551025
+        },
+        {
+          "rank": 4,
+          "passage_id": "weather-cycle",
+          "document": "Lark Weather Station observer handbook",
+          "text": "The Lark Weather Station temperature sensor is inspected every 14 days. The inspection window opens at 15:00 UTC on Friday.",
+          "semantic_score": 0.391334,
+          "keyword_score": 6.458418710202496,
+          "rrf_score": 0.03149801587301587,
+          "rerank_score": -4.8209381103515625
+        },
+        {
+          "rank": 5,
+          "passage_id": "weather-rain",
+          "document": "Lark Weather Station observer handbook",
+          "text": "The Lark Weather Station tipping bucket logs one pulse per 0.2 millimetres of rainfall. Each pulse records a timestamp in UTC.",
+          "semantic_score": 0.2890032,
+          "keyword_score": 6.458418710202496,
+          "rrf_score": 0.030309988518943745,
+          "rerank_score": -5.2265400886535645
+        }
+      ],
+      "metrics": null,
+      "timings": {
+        "semantic_ms": 22.31,
+        "keyword_ms": 1.9,
+        "fusion_ms": 0.03,
+        "rerank_ms": 125.25,
+        "retrieval_ms": 153.24,
+        "generation_ms": 4105.69
+      },
+      "answer": {
+        "text": "Lark Supply Depot issues sealed field sleeves from cabinet C2 for Lark Weather Station storm collection. [1]",
+        "abstained": false,
+        "valid_references": 1,
+        "invalid_references": 0,
+        "invalid_reference_details": [],
+        "evidence_coverage": null,
+        "citation_passage_ids": [
+          "depot-sleeves"
+        ],
+        "response_ms": 4263.85,
+        "generation_ms": 4105.69
+      }
+    },
+    {
+      "configuration": "hybrid_reranked",
+      "question_id": "holdout-07",
+      "category": "unanswerable",
+      "question": "How many minutes does the Mica Cold Store controller backup battery need to recharge after a full discharge?",
+      "expected_answer": null,
+      "expected": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "passage_id": "cold-battery",
+          "document": "Mica Cold Store operating standard",
+          "text": "The Mica Cold Store controller runs for 95 minutes on its backup battery. The controller records a battery start timestamp.",
+          "semantic_score": 0.7890627,
+          "keyword_score": 23.470861487899633,
+          "rrf_score": 0.03278688524590164,
+          "rerank_score": 8.244129180908203
+        },
+        {
+          "rank": 2,
+          "passage_id": "cold-band",
+          "document": "Mica Cold Store operating standard",
+          "text": "The Mica Cold Store maintains chamber B between 2 and 6 degrees Celsius inclusive. The Mica Cold Store triggers a temperature alert after 12 consecutive minutes outside that band.",
+          "semantic_score": 0.39349812,
+          "keyword_score": 12.549271066820989,
+          "rrf_score": 0.03225806451612903,
+          "rerank_score": 1.0276565551757812
+        },
+        {
+          "rank": 3,
+          "passage_id": "catalog-log",
+          "document": "Mica Catalog identifiers and logging",
+          "text": "The Mica Catalog retains opened reconciliation cases for 95 days. Completed reconciliation cases are retained for 180 days.",
+          "semantic_score": 0.3625859,
+          "keyword_score": 1.9594815935137673,
+          "rrf_score": 0.029030910609857977,
+          "rerank_score": -3.5606729984283447
+        },
+        {
+          "rank": 4,
+          "passage_id": "cold-watch",
+          "document": "Mica Cold Store operating standard",
+          "text": "The Mica Cold Store sends chamber alerts to the Indigo queue. The chamber watchkeeper is Theo Noor.",
+          "semantic_score": null,
+          "keyword_score": 7.053594835808059,
+          "rrf_score": 0.015873015873015872,
+          "rerank_score": -4.293598175048828
+        },
+        {
+          "rank": 5,
+          "passage_id": "cold-key",
+          "document": "Mica Cold Store operating standard",
+          "text": "The Mica Cold Store specimen retrieval key is a cubby code. A cubby code names one chamber and one numbered cubby.",
+          "semantic_score": null,
+          "keyword_score": 6.458418710202496,
+          "rrf_score": 0.015625,
+          "rerank_score": -5.02327299118042
+        }
+      ],
+      "metrics": null,
+      "timings": {
+        "semantic_ms": 75.73,
+        "keyword_ms": 13.74,
+        "fusion_ms": 0.06,
+        "rerank_ms": 460.76,
+        "retrieval_ms": 564.02,
+        "generation_ms": null
+      },
+      "answer": {
+        "text": "The answer cannot be determined from the uploaded documents.",
+        "abstained": true,
+        "valid_references": 0,
+        "invalid_references": 0,
+        "invalid_reference_details": [],
+        "evidence_coverage": null,
+        "citation_passage_ids": [],
+        "response_ms": 576.07,
+        "generation_ms": null
+      }
+    },
+    {
+      "configuration": "hybrid_reranked",
+      "question_id": "holdout-08",
+      "category": "unanswerable",
+      "question": "What file format does the Mica Catalog use to send its weekly reconciliation digest?",
+      "expected_answer": null,
+      "expected": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "passage_id": "catalog-digest",
+          "document": "Mica Catalog identifiers and logging",
+          "text": "The Mica Catalog sends its weekly reconciliation digest to the Indigo queue on Friday at 12:00 UTC.",
+          "semantic_score": 0.64799744,
+          "keyword_score": 15.35428821864233,
+          "rrf_score": 0.03278688524590164,
+          "rerank_score": 6.350518226623535
+        },
+        {
+          "rank": 2,
+          "passage_id": "catalog-terms",
+          "document": "Mica Catalog identifiers and logging",
+          "text": "The Mica Catalog calls its transfer reconciliation register the chain ledger. The chain ledger ties each custody event to the previous event's record number.",
+          "semantic_score": 0.5267383,
+          "keyword_score": 6.641350810888471,
+          "rrf_score": 0.031746031746031744,
+          "rerank_score": 3.1669328212738037
+        },
+        {
+          "rank": 3,
+          "passage_id": "catalog-log",
+          "document": "Mica Catalog identifiers and logging",
+          "text": "The Mica Catalog retains opened reconciliation cases for 95 days. Completed reconciliation cases are retained for 180 days.",
+          "semantic_score": 0.5301576,
+          "keyword_score": 8.884763266451973,
+          "rrf_score": 0.03225806451612903,
+          "rerank_score": 1.1509143114089966
+        },
+        {
+          "rank": 4,
+          "passage_id": "catalog-owner",
+          "document": "Mica Catalog identifiers and logging",
+          "text": "Lina Duarte administers the Mica Catalog. The Mica Catalog record for a chamber excursion must name the affected cubby code.",
+          "semantic_score": 0.4385487,
+          "keyword_score": 6.319256489543271,
+          "rrf_score": 0.03125,
+          "rerank_score": -4.716953754425049
+        },
+        {
+          "rank": 5,
+          "passage_id": "cold-key",
+          "document": "Mica Cold Store operating standard",
+          "text": "The Mica Cold Store specimen retrieval key is a cubby code. A cubby code names one chamber and one numbered cubby.",
+          "semantic_score": 0.39600328,
+          "keyword_score": 1.8354770940170224,
+          "rrf_score": 0.029273504273504274,
+          "rerank_score": -6.599403381347656
+        }
+      ],
+      "metrics": null,
+      "timings": {
+        "semantic_ms": 173.06,
+        "keyword_ms": 3.32,
+        "fusion_ms": 0.03,
+        "rerank_ms": 957.81,
+        "retrieval_ms": 1150.17,
+        "generation_ms": null
+      },
+      "answer": {
+        "text": "The answer cannot be determined from the uploaded documents.",
+        "abstained": true,
+        "valid_references": 0,
+        "invalid_references": 0,
+        "invalid_reference_details": [],
+        "evidence_coverage": null,
+        "citation_passage_ids": [],
+        "response_ms": 1152.16,
+        "generation_ms": null
+      }
+    },
+    {
+      "configuration": "hybrid_reranked",
+      "question_id": "holdout-09",
+      "category": "unanswerable",
+      "question": "What should the reference instrument's serial number be for readings entered on HAL-CAL-08?",
+      "expected_answer": null,
+      "expected": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "passage_id": "lab-label",
+          "document": "Halo Calibration Lab quality protocol",
+          "text": "The Halo Calibration Lab clearance sheet carries form identifier HAL-CAL-08. The supervisor keeps the completed sheet in the instrument folder.",
+          "semantic_score": 0.53098124,
+          "keyword_score": 6.61849458352882,
+          "rrf_score": 0.03252247488101534,
+          "rerank_score": 0.4073141813278198
+        },
+        {
+          "rank": 2,
+          "passage_id": "lab-offset",
+          "document": "Halo Calibration Lab quality protocol",
+          "text": "Halo Calibration Lab treats a reference offset above 0.8 units as out of tolerance. Instruments above that offset must be placed on calibration hold.",
+          "semantic_score": 0.45246038,
+          "keyword_score": 2.6604424393036883,
+          "rrf_score": 0.030834914611005692,
+          "rerank_score": -4.369300842285156
+        },
+        {
+          "rank": 3,
+          "passage_id": "repair-part",
+          "document": "Halo Repair Shop service policy",
+          "text": "Halo Repair Shop stocks the mounting bracket under part number HAL-BR-08. A spare bracket kit contains one bracket and four screws.",
+          "semantic_score": null,
+          "keyword_score": 3.2394394481176394,
+          "rrf_score": 0.015873015873015872,
+          "rerank_score": -5.824826240539551
+        },
+        {
+          "rank": 4,
+          "passage_id": "lab-clearance",
+          "document": "Halo Calibration Lab quality protocol",
+          "text": "The Halo Calibration Lab can remove a calibration hold only after two consecutive in-tolerance reference readings. Record both readings on the clearance sheet.",
+          "semantic_score": 0.3739104,
+          "keyword_score": 7.190858714809172,
+          "rrf_score": 0.03177805800756621,
+          "rerank_score": -6.1667704582214355
+        },
+        {
+          "rank": 5,
+          "passage_id": "beacon-buffer",
+          "document": "Tern Beacon maintenance handbook",
+          "text": "The Tern Beacon telemetry buffer retains up to 180 readings. Once full, the buffer drops the earliest reading when a new reading arrives.",
+          "semantic_score": null,
+          "keyword_score": 3.1083015723188456,
+          "rrf_score": 0.015625,
+          "rerank_score": -9.50981616973877
+        }
+      ],
+      "metrics": null,
+      "timings": {
+        "semantic_ms": 86.68,
+        "keyword_ms": 9.01,
+        "fusion_ms": 0.05,
+        "rerank_ms": 700.93,
+        "retrieval_ms": 811.07,
+        "generation_ms": null
+      },
+      "answer": {
+        "text": "The answer cannot be determined from the uploaded documents.",
+        "abstained": true,
+        "valid_references": 0,
+        "invalid_references": 0,
+        "invalid_reference_details": [],
+        "evidence_coverage": null,
+        "citation_passage_ids": [],
+        "response_ms": 812.92,
+        "generation_ms": null
+      }
+    },
+    {
+      "configuration": "hybrid_reranked",
+      "question_id": "holdout-10",
+      "category": "unanswerable",
+      "question": "What turnaround does the Halo Repair Shop guarantee for a priority job accepted at intake?",
+      "expected_answer": null,
+      "expected": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "passage_id": "repair-turnaround",
+          "document": "Halo Repair Shop service policy",
+          "text": "Halo Repair Shop targets a turnaround of two working days for routine instrument repair. Priority jobs are scheduled separately after intake.",
+          "semantic_score": 0.79880404,
+          "keyword_score": 18.111882206120573,
+          "rrf_score": 0.03278688524590164,
+          "rerank_score": 7.007862091064453
+        },
+        {
+          "rank": 2,
+          "passage_id": "repair-hold",
+          "document": "Halo Repair Shop service policy",
+          "text": "Halo Repair Shop releases a parts hold when the replacement part arrives and the repair lead closes the parts ticket. A parts hold does not authorize instrument use.",
+          "semantic_score": 0.5101553,
+          "keyword_score": 6.549704920555828,
+          "rrf_score": 0.031746031746031744,
+          "rerank_score": -0.4676317274570465
+        },
+        {
+          "rank": 3,
+          "passage_id": "repair-part",
+          "document": "Halo Repair Shop service policy",
+          "text": "Halo Repair Shop stocks the mounting bracket under part number HAL-BR-08. A spare bracket kit contains one bracket and four screws.",
+          "semantic_score": 0.41697583,
+          "keyword_score": 6.499760971365156,
+          "rrf_score": 0.03125,
+          "rerank_score": -2.6485211849212646
+        },
+        {
+          "rank": 4,
+          "passage_id": "repair-owner",
+          "document": "Halo Repair Shop service policy",
+          "text": "Tessa Quinn is the Halo Repair Shop duty supervisor. The shop takes repair drop-offs at 09:00 UTC on Tuesday.",
+          "semantic_score": 0.5132106,
+          "keyword_score": 8.615309849365781,
+          "rrf_score": 0.03225806451612903,
+          "rerank_score": -3.211737632751465
+        },
+        {
+          "rank": 5,
+          "passage_id": "workshop-hours",
+          "document": "Cedar Workshop equipment handling",
+          "text": "Cedar Workshop accepts equipment at the west bench from 06:30 to 10:30 UTC on Tuesdays. Incoming equipment must carry a repair intake label.",
+          "semantic_score": 0.30940157,
+          "keyword_score": 4.570018269323292,
+          "rrf_score": 0.029877369007803793,
+          "rerank_score": -5.8402485847473145
+        }
+      ],
+      "metrics": null,
+      "timings": {
+        "semantic_ms": 29.01,
+        "keyword_ms": 1.3,
+        "fusion_ms": 0.04,
+        "rerank_ms": 249.11,
+        "retrieval_ms": 283.78,
+        "generation_ms": null
+      },
+      "answer": {
+        "text": "The answer cannot be determined from the uploaded documents.",
+        "abstained": true,
+        "valid_references": 0,
+        "invalid_references": 0,
+        "invalid_reference_details": [],
+        "evidence_coverage": null,
+        "citation_passage_ids": [],
+        "response_ms": 285.76,
+        "generation_ms": null
+      }
+    },
+    {
+      "configuration": "hybrid_reranked",
+      "question_id": "holdout-11",
+      "category": "unanswerable",
+      "question": "Which exact supervisor signed the most recent Meridian Operations Desk change card approving a backup route switch?",
+      "expected_answer": null,
+      "expected": [],
+      "retrieved": [
+        {
+          "rank": 1,
+          "passage_id": "desk-approval",
+          "document": "Meridian Operations Desk governance",
+          "text": "The Meridian Operations Desk requires one duty supervisor to sign a change card before a backup route switch. Add the supervisor's initials to the signed card.",
+          "semantic_score": 0.813397,
+          "keyword_score": 28.207496666720587,
+          "rrf_score": 0.03278688524590164,
+          "rerank_score": 5.852911949157715
+        },
+        {
+          "rank": 2,
+          "passage_id": "relay-change",
+          "document": "Cedar Relay network procedures",
+          "text": "Switching Cedar Relay to its backup route requires an approved change card. Attach the active route lease identifier to the card before switching.",
+          "semantic_score": 0.46184748,
+          "keyword_score": 14.208275582234991,
+          "rrf_score": 0.03225806451612903,
+          "rerank_score": -3.093674898147583
+        },
+        {
+          "rank": 3,
+          "passage_id": "desk-retention",
+          "document": "Meridian Operations Desk governance",
+          "text": "The Meridian Operations Desk retains closed routing tickets for 180 days. Open routing tickets remain visible until they are closed.",
+          "semantic_score": 0.40281034,
+          "keyword_score": 7.356935075442723,
+          "rrf_score": 0.03125763125763126,
+          "rerank_score": -4.203507423400879
+        },
+        {
+          "rank": 4,
+          "passage_id": "desk-queue",
+          "document": "Meridian Operations Desk governance",
+          "text": "The Meridian Operations Desk sends weekly maintenance rosters to the Aurora queue on Monday at 09:00 UTC.",
+          "semantic_score": 0.3758899,
+          "keyword_score": 7.6882905414898755,
+          "rrf_score": 0.031024531024531024,
+          "rerank_score": -4.9817118644714355
+        },
+        {
+          "rank": 5,
+          "passage_id": "desk-fault",
+          "document": "Meridian Operations Desk governance",
+          "text": "The Meridian Operations Desk uses fault tag FB-230 for label-printer stalls. Send blocked observatory supply labels to the Copper queue.",
+          "semantic_score": 0.38464302,
+          "keyword_score": 7.356935075442723,
+          "rrf_score": 0.03125,
+          "rerank_score": -5.444020748138428
+        }
+      ],
+      "metrics": null,
+      "timings": {
+        "semantic_ms": 48.59,
+        "keyword_ms": 1.41,
+        "fusion_ms": 0.05,
+        "rerank_ms": 586.39,
+        "retrieval_ms": 643.03,
+        "generation_ms": 4120.76
+      },
+      "answer": {
+        "text": "The Meridian Operations Desk requires one duty supervisor to sign a change card before a backup route switch. [1]",
+        "abstained": false,
+        "valid_references": 1,
+        "invalid_references": 0,
+        "invalid_reference_details": [],
+        "evidence_coverage": null,
+        "citation_passage_ids": [
+          "desk-approval"
+        ],
+        "response_ms": 4764.94,
+        "generation_ms": 4120.76
+      }
+    },
+    {
+      "configuration": "hybrid_reranked",
+      "question_id": "holdout-12",
+      "category": "semantic_paraphrase",
+      "question": "Someone at the Tern east gate asks for the paperwork after a shipment leaves for Solace. Where should the signed duplicate have been left?",
+      "expected_answer": "Keep the signed transfer slip copy at the east gate.",
+      "expected": [
+        {
+          "passage_id": "freight-transfer",
+          "grade": 3,
+          "document": "Tern Freight Annex receiving guide",
+          "text": "For a transfer from the Tern Freight Annex to the Solace Archive, prepare a transfer slip with the dispatcher's and receiver's signatures. Keep the signed copy at the east gate."
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "passage_id": "freight-transfer",
+          "document": "Tern Freight Annex receiving guide",
+          "text": "For a transfer from the Tern Freight Annex to the Solace Archive, prepare a transfer slip with the dispatcher's and receiver's signatures. Keep the signed copy at the east gate.",
+          "semantic_score": 0.49775383,
+          "keyword_score": 10.35082115628919,
+          "rrf_score": 0.03278688524590164,
+          "rerank_score": 3.7314183712005615
+        },
+        {
+          "rank": 2,
+          "passage_id": "freight-booking",
+          "document": "Tern Freight Annex receiving guide",
+          "text": "The Tern Freight Annex loading appointment reference is TF-SLOT-44. Quote TF-SLOT-44 when asking the east gate desk to confirm an existing booking.",
+          "semantic_score": 0.3556378,
+          "keyword_score": 7.0529614775668446,
+          "rrf_score": 0.03200204813108039,
+          "rerank_score": -0.8994796872138977
+        },
+        {
+          "rank": 3,
+          "passage_id": "freight-hours",
+          "document": "Tern Freight Annex receiving guide",
+          "text": "The Tern Freight Annex receives routine deliveries on Wednesday from 09:00 to 13:00 UTC. Arrive at the east gate for routine freight receiving.",
+          "semantic_score": 0.3052268,
+          "keyword_score": 6.641350810888471,
+          "rrf_score": 0.030798389007344232,
+          "rerank_score": -1.6843551397323608
+        },
+        {
+          "rank": 4,
+          "passage_id": "archive-retention",
+          "document": "Solace Archive intake and access charter",
+          "text": "The Solace Archive retains denied reading room requests for 30 days. Approved reading room requests remain in the register for 90 days.",
+          "semantic_score": 0.323279,
+          "keyword_score": 2.2637181712462895,
+          "rrf_score": 0.029273504273504274,
+          "rerank_score": -6.565114498138428
+        },
+        {
+          "rank": 5,
+          "passage_id": "freight-capacity",
+          "document": "Tern Freight Annex receiving guide",
+          "text": "The Tern Freight Annex holds 144 crates in total. The published total includes 12 quarantine slots, which are reserved for damaged seals.",
+          "semantic_score": 0.25620276,
+          "keyword_score": 1.7975580033654346,
+          "rrf_score": 0.02786377708978328,
+          "rerank_score": -6.5772480964660645
+        }
+      ],
+      "metrics": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "hit_rate": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg": 1.0
+      },
+      "timings": {
+        "semantic_ms": 717.71,
+        "keyword_ms": 8.56,
+        "fusion_ms": 0.06,
+        "rerank_ms": 866.35,
+        "retrieval_ms": 1609.66,
+        "generation_ms": null
+      },
+      "answer": {
+        "text": "The answer cannot be determined from the uploaded documents.",
+        "abstained": true,
+        "valid_references": 0,
+        "invalid_references": 0,
+        "invalid_reference_details": [],
+        "evidence_coverage": 0.0,
+        "citation_passage_ids": [],
+        "response_ms": 1613.61,
+        "generation_ms": null
+      }
+    },
+    {
+      "configuration": "hybrid_reranked",
+      "question_id": "holdout-13",
+      "category": "distractor",
+      "question": "Which Lark Supply Depot cabinet is set aside for equipment rather than field sleeves?",
+      "expected_answer": "The east cabinet.",
+      "expected": [
+        {
+          "passage_id": "depot-capacity",
+          "grade": 3,
+          "document": "Lark Supply Depot stock and dispatch",
+          "text": "The Lark Supply Depot west cabinet holds 68 field sleeves. The east cabinet is reserved for instruments."
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "passage_id": "depot-capacity",
+          "document": "Lark Supply Depot stock and dispatch",
+          "text": "The Lark Supply Depot west cabinet holds 68 field sleeves. The east cabinet is reserved for instruments.",
+          "semantic_score": 0.78380215,
+          "keyword_score": 18.833444509154646,
+          "rrf_score": 0.03278688524590164,
+          "rerank_score": 7.326775074005127
+        },
+        {
+          "rank": 2,
+          "passage_id": "depot-sleeves",
+          "document": "Lark Supply Depot stock and dispatch",
+          "text": "Lark Supply Depot issues sealed field sleeves from cabinet C2 for Lark Weather Station storm collection. A box contains 20 sleeves.",
+          "semantic_score": 0.64756846,
+          "keyword_score": 18.140752434249183,
+          "rrf_score": 0.03225806451612903,
+          "rerank_score": 6.373465538024902
+        },
+        {
+          "rank": 3,
+          "passage_id": "depot-record",
+          "document": "Lark Supply Depot stock and dispatch",
+          "text": "Lark Supply Depot records sleeve stock adjustments under label LD-STK-68. The same form captures the count before the adjustment.",
+          "semantic_score": 0.46265548,
+          "keyword_score": 6.978840378307093,
+          "rrf_score": 0.03125,
+          "rerank_score": 0.3117101788520813
+        },
+        {
+          "rank": 4,
+          "passage_id": "weather-storm",
+          "document": "Lark Weather Station observer handbook",
+          "text": "Lark Weather Station begins storm sample collection when wind exceeds 68 kilometres per hour. Store each storm sample in a sealed field sleeve.",
+          "semantic_score": 0.4019653,
+          "keyword_score": 4.475465938444098,
+          "rrf_score": 0.030536130536130537,
+          "rerank_score": -2.420475721359253
+        },
+        {
+          "rank": 5,
+          "passage_id": "depot-schedule",
+          "document": "Lark Supply Depot stock and dispatch",
+          "text": "Lark Supply Depot dispatches stock every Monday at 15:00 UTC. Jo Ellery handles depot dispatch.",
+          "semantic_score": 0.4844802,
+          "keyword_score": 8.540827408968555,
+          "rrf_score": 0.031746031746031744,
+          "rerank_score": -2.438563585281372
+        }
+      ],
+      "metrics": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "hit_rate": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg": 1.0
+      },
+      "timings": {
+        "semantic_ms": 105.26,
+        "keyword_ms": 1.62,
+        "fusion_ms": 0.05,
+        "rerank_ms": 535.71,
+        "retrieval_ms": 655.35,
+        "generation_ms": 5066.05
+      },
+      "answer": {
+        "text": "The Lark Supply Depot west cabinet holds 68 field sleeves. [1]",
+        "abstained": false,
+        "valid_references": 1,
+        "invalid_references": 0,
+        "invalid_reference_details": [],
+        "evidence_coverage": 1.0,
+        "citation_passage_ids": [
+          "depot-capacity"
+        ],
+        "response_ms": 5728.45,
+        "generation_ms": 5066.05
+      }
+    },
+    {
+      "configuration": "hybrid_reranked",
+      "question_id": "holdout-14",
+      "category": "semantic_paraphrase",
+      "question": "After a temperature excursion in the Mica storage facility, to which ticket destination should the chamber alert be delivered?",
+      "expected_answer": "The Indigo queue.",
+      "expected": [
+        {
+          "passage_id": "cold-watch",
+          "grade": 3,
+          "document": "Mica Cold Store operating standard",
+          "text": "The Mica Cold Store sends chamber alerts to the Indigo queue. The chamber watchkeeper is Theo Noor."
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "passage_id": "cold-band",
+          "document": "Mica Cold Store operating standard",
+          "text": "The Mica Cold Store maintains chamber B between 2 and 6 degrees Celsius inclusive. The Mica Cold Store triggers a temperature alert after 12 consecutive minutes outside that band.",
+          "semantic_score": 0.6360363,
+          "keyword_score": 12.217989206210074,
+          "rrf_score": 0.03278688524590164,
+          "rerank_score": 1.5404748916625977
+        },
+        {
+          "rank": 2,
+          "passage_id": "cold-watch",
+          "document": "Mica Cold Store operating standard",
+          "text": "The Mica Cold Store sends chamber alerts to the Indigo queue. The chamber watchkeeper is Theo Noor.",
+          "semantic_score": 0.5488606,
+          "keyword_score": 5.847166990744744,
+          "rrf_score": 0.03200204813108039,
+          "rerank_score": 0.18419243395328522
+        },
+        {
+          "rank": 3,
+          "passage_id": "catalog-owner",
+          "document": "Mica Catalog identifiers and logging",
+          "text": "Lina Duarte administers the Mica Catalog. The Mica Catalog record for a chamber excursion must name the affected cubby code.",
+          "semantic_score": 0.47322872,
+          "keyword_score": 9.27091214048289,
+          "rrf_score": 0.03200204813108039,
+          "rerank_score": -2.8546788692474365
+        },
+        {
+          "rank": 4,
+          "passage_id": "cold-key",
+          "document": "Mica Cold Store operating standard",
+          "text": "The Mica Cold Store specimen retrieval key is a cubby code. A cubby code names one chamber and one numbered cubby.",
+          "semantic_score": 0.3863309,
+          "keyword_score": 4.372935365084353,
+          "rrf_score": 0.03076923076923077,
+          "rerank_score": -5.351624488830566
+        },
+        {
+          "rank": 5,
+          "passage_id": "catalog-digest",
+          "document": "Mica Catalog identifiers and logging",
+          "text": "The Mica Catalog sends its weekly reconciliation digest to the Indigo queue on Friday at 12:00 UTC.",
+          "semantic_score": 0.40264827,
+          "keyword_score": 1.9594815935137673,
+          "rrf_score": 0.029513888888888888,
+          "rerank_score": -6.224065780639648
+        }
+      ],
+      "metrics": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "hit_rate": 1.0,
+        "reciprocal_rank": 0.5,
+        "ndcg": 0.6309297535714575
+      },
+      "timings": {
+        "semantic_ms": 694.12,
+        "keyword_ms": 3.87,
+        "fusion_ms": 0.11,
+        "rerank_ms": 581.46,
+        "retrieval_ms": 1320.97,
+        "generation_ms": null
+      },
+      "answer": {
+        "text": "The answer cannot be determined from the uploaded documents.",
+        "abstained": true,
+        "valid_references": 0,
+        "invalid_references": 0,
+        "invalid_reference_details": [],
+        "evidence_coverage": 0.0,
+        "citation_passage_ids": [],
+        "response_ms": 1337.9,
+        "generation_ms": null
+      }
+    },
+    {
+      "configuration": "hybrid_reranked",
+      "question_id": "holdout-15",
+      "category": "multi_evidence",
+      "question": "Which two queues handle a blocked observatory supply label and the Operations Desk's weekly maintenance roster, respectively?",
+      "expected_answer": "Copper handles the blocked label and Aurora receives the weekly roster.",
+      "expected": [
+        {
+          "passage_id": "desk-fault",
+          "grade": 3,
+          "document": "Meridian Operations Desk governance",
+          "text": "The Meridian Operations Desk uses fault tag FB-230 for label-printer stalls. Send blocked observatory supply labels to the Copper queue."
+        },
+        {
+          "passage_id": "desk-queue",
+          "grade": 3,
+          "document": "Meridian Operations Desk governance",
+          "text": "The Meridian Operations Desk sends weekly maintenance rosters to the Aurora queue on Monday at 09:00 UTC."
+        }
+      ],
+      "retrieved": [
+        {
+          "rank": 1,
+          "passage_id": "desk-fault",
+          "document": "Meridian Operations Desk governance",
+          "text": "The Meridian Operations Desk uses fault tag FB-230 for label-printer stalls. Send blocked observatory supply labels to the Copper queue.",
+          "semantic_score": 0.5621153,
+          "keyword_score": 14.461680732476633,
+          "rrf_score": 0.03252247488101534,
+          "rerank_score": 3.8764050006866455
+        },
+        {
+          "rank": 2,
+          "passage_id": "desk-queue",
+          "document": "Meridian Operations Desk governance",
+          "text": "The Meridian Operations Desk sends weekly maintenance rosters to the Aurora queue on Monday at 09:00 UTC.",
+          "semantic_score": 0.57440084,
+          "keyword_score": 11.895992829078594,
+          "rrf_score": 0.03252247488101534,
+          "rerank_score": 1.7555429935455322
+        },
+        {
+          "rank": 3,
+          "passage_id": "desk-retention",
+          "document": "Meridian Operations Desk governance",
+          "text": "The Meridian Operations Desk retains closed routing tickets for 180 days. Open routing tickets remain visible until they are closed.",
+          "semantic_score": 0.2964372,
+          "keyword_score": 4.764796205128568,
+          "rrf_score": 0.02854251012145749,
+          "rerank_score": -6.93600606918335
+        },
+        {
+          "rank": 4,
+          "passage_id": "desk-approval",
+          "document": "Meridian Operations Desk governance",
+          "text": "The Meridian Operations Desk requires one duty supervisor to sign a change card before a backup route switch. Add the supervisor's initials to the signed card.",
+          "semantic_score": 0.30588388,
+          "keyword_score": 4.1402570120156215,
+          "rrf_score": 0.028665028665028666,
+          "rerank_score": -6.970204830169678
+        },
+        {
+          "rank": 5,
+          "passage_id": "catalog-digest",
+          "document": "Mica Catalog identifiers and logging",
+          "text": "The Mica Catalog sends its weekly reconciliation digest to the Indigo queue on Friday at 12:00 UTC.",
+          "semantic_score": 0.33556783,
+          "keyword_score": 3.458295389563735,
+          "rrf_score": 0.029211087420042643,
+          "rerank_score": -7.07883358001709
+        }
+      ],
+      "metrics": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "hit_rate": 1.0,
+        "reciprocal_rank": 1.0,
+        "ndcg": 1.0
+      },
+      "timings": {
+        "semantic_ms": 72.35,
+        "keyword_ms": 1.6,
+        "fusion_ms": 0.08,
+        "rerank_ms": 645.48,
+        "retrieval_ms": 728.06,
+        "generation_ms": null
+      },
+      "answer": {
+        "text": "The answer cannot be determined from the uploaded documents.",
+        "abstained": true,
+        "valid_references": 0,
+        "invalid_references": 0,
+        "invalid_reference_details": [],
+        "evidence_coverage": 0.0,
+        "citation_passage_ids": [],
+        "response_ms": 732.9,
+        "generation_ms": null
+      }
+    }
+  ]
+}

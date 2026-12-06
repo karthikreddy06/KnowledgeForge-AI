@@ -63,3 +63,10 @@
 - A non-interactive sudo permission query was invoked once without approval. It produced no output. Docker builds and deployment used the existing Docker group, and no privileged system changes were made.
 
 See [testing and measurements](TESTING.md), [deployment](DEPLOYMENT.md), [backup and cleanup](CLEANUP.md) and [interview preparation](INTERVIEW_PREPARATION.md).
+
+# KnowledgeForge AI Phase 4
+
+- Verified the published commit and successful GitHub Actions jobs. Added independent holdout questions, typed evidence sufficiency checks and browser accessibility fixes.
+- Reran the frozen 192-case benchmark and verified the original retrieved rankings and answerable outputs. Sampled abstention improved from 1/2 to 2/2 per method, with reranked holdout abstention improving from 4/11 to 9/11.
+- Created a private permanent backup and restored PostgreSQL, all five Qdrant collections, and managed uploads into an isolated workspace. Verified the original identifiers and file hashes and generated a new verified citation against the restored corpus.
+- See [Phase 4 verification](PHASE4.md), [Portfolio](PORTFOLIO.md), [Backup](BACKUP.md) and [Storage](STORAGE.md). No cleanup or remote publication of Phase 4 changes was performed.

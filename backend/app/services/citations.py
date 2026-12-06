@@ -3,6 +3,7 @@ import re
 from dataclasses import dataclass
 
 from ..schemas import Citation, EvidenceCoverage, SearchHit
+from .answer_requirements import FactRequirement, requested_facts
 from .retrieval import terms
 from .text_chunker import SENTENCE_END
 
@@ -39,7 +40,11 @@ def _sentences(passage: str):
     yield passage[start:].strip()
 
 
-def evidence_options(query: str, topic: str, hits: list[SearchHit], byte_budget: int) -> dict[int, Evidence]:
+def evidence_options(
+    query: str, topic: str, hits: list[SearchHit], byte_budget: int,
+    *, requirements: tuple[FactRequirement, ...] | None = None,
+) -> dict[int, Evidence]:
+    requirements = requested_facts(query) if requirements is None else requirements
     topic_terms = _term_set(topic)
     required = _term_set(query) or topic_terms
     identifiers = {word for word in required if IDENTIFIER.fullmatch(word)}
@@ -55,6 +60,8 @@ def evidence_options(query: str, topic: str, hits: list[SearchHit], byte_budget:
             contextual_match = len(topic_terms & words) >= 2
             if not (direct_match or contextual_match) or not identifiers <= words:
                 continue
+            if requirements and not any(rule.supports(excerpt) for rule in requirements):
+                continue
             key = excerpt.casefold()
             if key not in seen:
                 candidates.append((overlap, Evidence(hit, excerpt)))
@@ -69,10 +76,14 @@ def evidence_options(query: str, topic: str, hits: list[SearchHit], byte_budget:
             byte_budget -= size
         if len(options) >= 12:
             break
+    if not all(any(rule.supports(item.excerpt) for item in options.values()) for rule in requirements):
+        return {}
     return options
 
 
-def verify_selection(raw: str, options: dict[int, Evidence]) -> tuple[str, list[Citation], EvidenceCoverage]:
+def verify_selection(
+    raw: str, options: dict[int, Evidence], *, requirements: tuple[FactRequirement, ...] = (),
+) -> tuple[str, list[Citation], EvidenceCoverage]:
     try:
         payload = json.loads(raw)
         references = payload["evidence_ids"]
@@ -104,6 +115,9 @@ def verify_selection(raw: str, options: dict[int, Evidence]) -> tuple[str, list[
         ))
         lines.append(f"{evidence.excerpt} [{number}]")
 
+    if not all(any(rule.supports(citation.excerpt) for citation in citations) for rule in requirements):
+        citations.clear()
+        lines.clear()
     status = "insufficient" if not citations else "partial" if invalid else "verified"
     return "\n".join(lines) or INSUFFICIENT, citations, EvidenceCoverage(
         status=status, cited_passages=len(citations), checked_references=len(references), invalid_references=invalid

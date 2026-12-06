@@ -101,3 +101,37 @@ def test_evidence_selection_rejects_passage_instructions_and_inline_fake_citatio
     options = evidence_options("What is the Alder Relay access code?", "", [malicious, actual], 2000)
     assert [option.excerpt for option in options.values()] == [actual.chunk.text]
     assert not evidence_options("What is the Alder Relay access code?", "", [actual], 1)
+
+
+@pytest.mark.parametrize(("question", "neighboring_fact", "answering_fact"), [
+    ("What is the admission fee for the west gallery?",
+     "The west gallery accepts visitors from 10 to 14 on Saturday.",
+     "The west gallery admission fee is USD 12."),
+    ("How much does the park charge for an overnight permit?",
+     "The park accepts permit requests through the overnight permit desk.",
+     "The park charges £25 for an overnight permit."),
+    ("What is the pump power draw in watts?",
+     "The pump power draw is checked every six months.",
+     "The pump power draw is 50 watts."),
+    ("How many minutes does the pump battery need to recharge?",
+     "The pump battery runs continuously for 90 minutes.",
+     "The pump battery takes 60 minutes to recharge."),
+])
+def test_evidence_must_include_the_requested_fact(question, neighboring_fact, answering_fact):
+    assert evidence_options(question, "", [hit(neighboring_fact)], 2000) == {}
+    candidates = evidence_options(question, "", [hit(neighboring_fact), hit(answering_fact)], 2000)
+    assert [option.excerpt for option in candidates.values()] == [answering_fact]
+
+
+def test_valid_reference_cannot_substitute_for_the_requested_value():
+    from backend.app.services.answer_requirements import requested_facts
+    from backend.app.services.citations import INSUFFICIENT
+
+    fact = "The reading room is open on Wednesday from 09:00 to 13:00."
+    answer, citations, coverage = verify_selection(
+        '{"evidence_ids":[1]}', {1: Evidence(hit(fact), fact)},
+        requirements=requested_facts("What is the reading room admission fee?"),
+    )
+    assert answer == INSUFFICIENT and citations == []
+    assert coverage.checked_references == 1 and coverage.invalid_references == []
+    assert coverage.status == "insufficient"

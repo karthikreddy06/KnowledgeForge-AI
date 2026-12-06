@@ -12,6 +12,7 @@ from ..core.database import Database
 from ..core.errors import AppError
 from ..models import Conversation, Message
 from ..schemas import ChatRequest, ChatResult, Citation, EvidenceCoverage, SearchResult, Timings
+from .answer_requirements import requested_facts
 from .citations import FOLLOWUP, INSUFFICIENT, evidence_options, verify_selection
 from .ollama import SYSTEM_PROMPT, Ollama
 from .retrieval import Retrieval, elapsed, record_query
@@ -41,7 +42,8 @@ async def generate_from_evidence(
             data["history"].insert(0, message)
             history_budget -= cost
             budget -= cost
-    options = evidence_options(query, topic, result.results, budget)
+    requirements = requested_facts(query)
+    options = evidence_options(query, topic, result.results, budget, requirements=requirements)
     if options:
         data["excerpts"] = [{"id": number, "excerpt": evidence.excerpt} for number, evidence in options.items()]
         if on_status:
@@ -51,7 +53,7 @@ async def generate_from_evidence(
             raw = await ollama.select_evidence(runtime, data)
         finally:
             timings.generation_ms = elapsed(generation_started)
-        answer, citations, coverage = verify_selection(raw, options)
+        answer, citations, coverage = verify_selection(raw, options, requirements=requirements)
     else:
         answer, citations = INSUFFICIENT, []
         coverage = EvidenceCoverage(status="insufficient")

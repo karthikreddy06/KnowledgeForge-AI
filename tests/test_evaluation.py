@@ -58,12 +58,14 @@ def wait_for_run(client, options):
     result = client.post("/evaluation/runs", json=options)
     assert result.status_code == 202, result.text
     identifier = result.json()["id"]
-    for _ in range(240):
+    deadline = time.monotonic() + 60
+    while time.monotonic() < deadline:
         status = client.get(f"/evaluation/runs/{identifier}").json()
         if status["status"] in {"completed", "failed", "cancelled"}:
             assert status["status"] == "completed", status
             return identifier
         time.sleep(0.1)
+    client.post(f"/evaluation/runs/{identifier}/cancel")
     pytest.fail("Evaluation run did not finish before the test deadline")
 
 

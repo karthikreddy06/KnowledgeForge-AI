@@ -1,0 +1,107 @@
+[
+  {
+    "id": "holdout-01",
+    "category": "unanswerable",
+    "question": "What lubricant grade does the Tern Beacon maintenance owner specify for the rotating assembly?",
+    "relevant": {},
+    "expected_answer": null
+  },
+  {
+    "id": "holdout-02",
+    "category": "unanswerable",
+    "question": "How much weight can a single crate placed in a quarantine slot at the Tern Freight Annex carry?",
+    "relevant": {},
+    "expected_answer": null
+  },
+  {
+    "id": "holdout-03",
+    "category": "unanswerable",
+    "question": "What phone number should a courier use to book a Thursday cold storage transfer at Solace Archive Dock 3?",
+    "relevant": {},
+    "expected_answer": null
+  },
+  {
+    "id": "holdout-04",
+    "category": "unanswerable",
+    "question": "How many seconds apart are the consecutive Cedar Relay latency probes?",
+    "relevant": {},
+    "expected_answer": null
+  },
+  {
+    "id": "holdout-05",
+    "category": "unanswerable",
+    "question": "For the Cedar Workshop's spare optical adapter, what is the diameter of the dust cap?",
+    "relevant": {},
+    "expected_answer": null
+  },
+  {
+    "id": "holdout-06",
+    "category": "unanswerable",
+    "question": "Which chemical preservative should be added to a field sleeve used for storm samples at Lark Weather Station?",
+    "relevant": {},
+    "expected_answer": null
+  },
+  {
+    "id": "holdout-07",
+    "category": "unanswerable",
+    "question": "How many minutes does the Mica Cold Store controller backup battery need to recharge after a full discharge?",
+    "relevant": {},
+    "expected_answer": null
+  },
+  {
+    "id": "holdout-08",
+    "category": "unanswerable",
+    "question": "What file format does the Mica Catalog use to send its weekly reconciliation digest?",
+    "relevant": {},
+    "expected_answer": null
+  },
+  {
+    "id": "holdout-09",
+    "category": "unanswerable",
+    "question": "What should the reference instrument's serial number be for readings entered on HAL-CAL-08?",
+    "relevant": {},
+    "expected_answer": null
+  },
+  {
+    "id": "holdout-10",
+    "category": "unanswerable",
+    "question": "What turnaround does the Halo Repair Shop guarantee for a priority job accepted at intake?",
+    "relevant": {},
+    "expected_answer": null
+  },
+  {
+    "id": "holdout-11",
+    "category": "unanswerable",
+    "question": "Which exact supervisor signed the most recent Meridian Operations Desk change card approving a backup route switch?",
+    "relevant": {},
+    "expected_answer": null
+  },
+  {
+    "id": "holdout-12",
+    "category": "semantic_paraphrase",
+    "question": "Someone at the Tern east gate asks for the paperwork after a shipment leaves for Solace. Where should the signed duplicate have been left?",
+    "relevant": {"freight-transfer": 3},
+    "expected_answer": "Keep the signed transfer slip copy at the east gate."
+  },
+  {
+    "id": "holdout-13",
+    "category": "distractor",
+    "question": "Which Lark Supply Depot cabinet is set aside for equipment rather than field sleeves?",
+    "relevant": {"depot-capacity": 3},
+    "expected_answer": "The east cabinet."
+  },
+  {
+    "id": "holdout-14",
+    "category": "semantic_paraphrase",
+    "question": "After a temperature excursion in the Mica storage facility, to which ticket destination should the chamber alert be delivered?",
+    "relevant": {"cold-watch": 3},
+    "expected_answer": "The Indigo queue."
+  },
+  {
+    "id": "holdout-15",
+    "category": "multi_evidence",
+    "question": "Which two queues handle a blocked observatory supply label and the Operations Desk's weekly maintenance roster, respectively?",
+    "relevant": {"desk-fault": 3, "desk-queue": 3},
+    "expected_answer": "Copper handles the blocked label and Aurora receives the weekly roster."
+  }
+]

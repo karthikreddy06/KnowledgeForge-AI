@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { BookOpen, ChevronDown, SlidersHorizontal } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import { modes, type Mode, type SearchRequest } from '../api/types'
@@ -30,6 +30,8 @@ export function RetrievalControls({ options, onChange, showMode = true, inline =
   options: RetrievalOptions; onChange: (options: RetrievalOptions) => void; showMode?: boolean; inline?: boolean
 }) {
   const settings = useQuery(queries.settings)
+  const modeId = useId()
+  const topKId = useId()
   const [pickerOpen, setPickerOpen] = useState(false)
   const documents = useDocuments(pickerOpen)
   const candidates = documents.data?.filter((document) => document.status === 'ready' || document.chunk_count > 0) ?? []
@@ -42,16 +44,16 @@ export function RetrievalControls({ options, onChange, showMode = true, inline =
   return (
     <div className={`retrieval-controls ${inline ? 'retrieval-inline' : ''}`}>
       {showMode && (
-        <label className="field"><span>Retrieval mode <HelpTip label="About retrieval methods" text={modeDescription[options.mode]} /></span>
-          <select className="control" value={options.mode} onChange={(event) => onChange({ ...options, mode: event.target.value as Mode })}>
+        <div className="field"><span><label htmlFor={modeId}>Retrieval mode</label> <HelpTip label="About retrieval methods" text={modeDescription[options.mode]} /></span>
+          <select id={modeId} className="control" value={options.mode} onChange={(event) => onChange({ ...options, mode: event.target.value as Mode })}>
             {modes.map((mode) => <option key={mode} value={mode}>{modeLabel[mode]}</option>)}
           </select>
-        </label>
+        </div>
       )}
-      <label className="field"><span>Top-K <HelpTip label="About Top-K" text="Maximum source chunks returned per retrieval request." /></span>
-        <input className="control" type="number" aria-label="Top-K" min={1} max={30} step={1} value={options.topK ?? settings.data?.top_k ?? ''} placeholder="API default"
+      <div className="field"><span><label htmlFor={topKId}>Top-K</label> <HelpTip label="About Top-K" text="Maximum source chunks returned per retrieval request." /></span>
+        <input id={topKId} className="control" type="number" min={1} max={30} step={1} value={options.topK ?? settings.data?.top_k ?? ''} placeholder="API default"
           onChange={(event) => onChange({ ...options, topK: event.target.value })} />
-      </label>
+      </div>
       <label className="toggle-label">
         <input type="checkbox" className="switch" checked={options.rerank ?? settings.data?.rerank_enabled ?? true} onChange={(event) => onChange({ ...options, rerank: event.target.checked })} />
         <span>Rerank results<small>Cross-encoder</small></span>

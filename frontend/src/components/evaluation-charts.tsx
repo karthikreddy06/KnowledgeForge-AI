@@ -2,6 +2,17 @@ import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAx
 import { configurationLabel, type EvaluationSummary } from '../api/evaluation'
 import { PanelHeader } from './ui'
 
+const axisLabels: Record<string, string> = {
+  [configurationLabel.semantic]: 'Semantic',
+  [configurationLabel.keyword]: 'BM25',
+  [configurationLabel.hybrid]: 'Hybrid',
+  [configurationLabel.hybrid_reranked]: 'Reranked',
+}
+
+function axisLabel(name: string) {
+  return axisLabels[name] ?? name
+}
+
 export default function EvaluationCharts({ summary }: { summary: EvaluationSummary[] }) {
   const rows = summary.map((item) => ({ ...item, name: configurationLabel[item.configuration] }))
   const tick = { fill: 'var(--muted)', fontSize: 10 }
@@ -14,7 +25,7 @@ export default function EvaluationCharts({ summary }: { summary: EvaluationSumma
           <ResponsiveContainer width="100%" height="100%" minWidth={0}>
             <BarChart data={rows}>
               <CartesianGrid vertical={false} stroke="var(--line)" />
-              <XAxis dataKey="name" tick={tick} interval={0} />
+              <XAxis dataKey="name" tick={tick} tickFormatter={axisLabel} interval={0} />
               <YAxis domain={[0, 1]} width={33} tick={tick} />
               <Tooltip contentStyle={tooltip} />
               <Legend />
@@ -30,7 +41,7 @@ export default function EvaluationCharts({ summary }: { summary: EvaluationSumma
           <ResponsiveContainer width="100%" height="100%" minWidth={0}>
             <BarChart data={rows}>
               <CartesianGrid vertical={false} stroke="var(--line)" />
-              <XAxis dataKey="name" tick={tick} interval={0} />
+              <XAxis dataKey="name" tick={tick} tickFormatter={axisLabel} interval={0} />
               <YAxis width={37} tick={tick} />
               <Tooltip contentStyle={tooltip} />
               <Legend />

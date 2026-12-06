@@ -6,6 +6,18 @@ async function open(page: Page, title: string) {
   await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
 }
 
+test('page jump accepts keyboard input immediately and retrieval fields have accessible names', async ({ page }) => {
+  await page.goto('/')
+  await page.keyboard.press('Control+k')
+  const textbox = page.getByRole('dialog', { name: 'Go to page' }).getByRole('textbox', { name: 'Find a page' })
+  await expect(textbox).toBeFocused()
+  await page.keyboard.type('search playground')
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('heading', { name: 'Search Playground', exact: true })).toBeVisible()
+  await expect(page.getByRole('combobox', { name: 'Retrieval mode', exact: true })).toHaveValue('hybrid')
+  await expect(page.getByRole('spinbutton', { name: 'Top-K', exact: true })).toBeVisible()
+})
+
 test('documents, comparison, cited chat, persistence, and analytics against the local services', async ({ page }) => {
   const name = `ember-browser-${randomUUID().slice(0, 8)}.txt`
   const question = 'What is the Ember Observatory maintenance passcode?'
@@ -103,7 +115,9 @@ test('documents, comparison, cited chat, persistence, and analytics against the 
     expect((await reindex).ok()).toBeTruthy()
     await expect(page.getByRole('status').filter({ hasText: 'reindexed.' })).toBeVisible()
     await details.getByRole('button', { name: 'Delete document' }).click()
-    await page.getByRole('dialog', { name: 'Delete document?' }).getByRole('button', { name: 'Cancel' }).click()
+    const cancelDelete = page.getByRole('dialog', { name: 'Delete document?' }).getByRole('button', { name: 'Cancel' })
+    await expect(cancelDelete).toBeFocused()
+    await page.keyboard.press('Enter')
     await expect(details).toBeVisible()
     await details.getByRole('button', { name: 'Delete document' }).click()
     await page.getByRole('dialog', { name: 'Delete document?' }).getByRole('button', { name: 'Delete', exact: true }).click()
@@ -130,7 +144,8 @@ test('settings persist, keyboard navigation works, and the interface fits a phon
     await page.goto('/')
     await page.keyboard.press('Control+k')
     const jump = page.getByRole('dialog', { name: 'Go to page' })
-    await jump.getByRole('textbox', { name: 'Find a page' }).fill('settings')
+    await expect(jump.getByRole('textbox', { name: 'Find a page' })).toBeFocused()
+    await page.keyboard.type('settings')
     await page.keyboard.press('Enter')
     await expect(page.getByRole('heading', { name: 'Settings', exact: true })).toBeVisible()
     const chunkSize = Number(await page.getByLabel('Chunk size (characters)').inputValue())

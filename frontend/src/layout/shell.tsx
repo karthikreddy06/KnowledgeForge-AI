@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import {
@@ -46,6 +46,7 @@ export default function Shell() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [jumpOpen, setJumpOpen] = useState(false)
   const [jumpFilter, setJumpFilter] = useState('')
+  const jumpInput = useRef<HTMLInputElement>(null)
   const active = navigation.find((item) => item.path === location.pathname)?.label ?? 'Page'
   const engineStatus = health.isError ? 'API unreachable' : health.data?.status === 'healthy' ? 'All systems operational'
     : health.data?.status === 'degraded' ? 'Some services unavailable' : 'Checking services'
@@ -112,9 +113,9 @@ export default function Shell() {
       </div>
       {mobileOpen && <Modal title="KnowledgeForge AI" onClose={() => setMobileOpen(false)}><Navigation onNavigate={() => setMobileOpen(false)} /></Modal>}
       {jumpOpen && (
-        <Modal title="Go to page" onClose={() => setJumpOpen(false)} className="jump-modal">
+        <Modal title="Go to page" onClose={() => setJumpOpen(false)} className="jump-modal" initialFocus={jumpInput}>
           <form onSubmit={(event) => { event.preventDefault(); if (jumpRoutes.length) goTo(jumpRoutes[0].path) }}>
-            <input className="control" aria-label="Find a page" placeholder="Find a page…" autoFocus value={jumpFilter} onChange={(event) => setJumpFilter(event.target.value)} />
+            <input ref={jumpInput} className="control" aria-label="Find a page" placeholder="Find a page…" value={jumpFilter} onChange={(event) => setJumpFilter(event.target.value)} />
           </form>
           <div className="jump-results">
             {jumpRoutes.map(({ path, icon: Icon, label }) => (

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useEffect, useId, useRef, type ReactNode, type RefObject } from 'react'
 import { AlertCircle, CircleHelp, FileText, LoaderCircle, X, type LucideIcon } from 'lucide-react'
 import { errorText } from '../api/client'
 
@@ -93,8 +93,9 @@ export function HelpTip({ text, label }: { text: string; label: string }) {
   )
 }
 
-export function Modal({ title, children, onClose, className = '', busy = false }: {
+export function Modal({ title, children, onClose, className = '', busy = false, initialFocus }: {
   title: string; children: ReactNode; onClose: () => void; className?: string; busy?: boolean
+  initialFocus?: RefObject<HTMLElement | null>
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   const id = useId()
@@ -102,8 +103,9 @@ export function Modal({ title, children, onClose, className = '', busy = false }
   useEffect(() => {
     const dialog = ref.current
     dialog?.showModal()
+    initialFocus?.current?.focus()
     return () => dialog?.close()
-  }, [])
+  }, [initialFocus])
 
   return (
     <dialog
@@ -124,12 +126,13 @@ export function Modal({ title, children, onClose, className = '', busy = false }
 export function Confirm({ title, description, onClose, confirm, busy, error }: {
   title: string; description: string; onClose: () => void; confirm: () => void; busy: boolean; error?: unknown
 }) {
+  const cancelButton = useRef<HTMLButtonElement>(null)
   return (
-    <Modal title={title} onClose={onClose} busy={busy}>
+    <Modal title={title} onClose={onClose} busy={busy} initialFocus={cancelButton}>
       <p className="modal-copy">{description}</p>
       {error != null && <ErrorNotice error={error} />}
       <div className="modal-actions">
-        <button autoFocus className="button button-secondary" disabled={busy} onClick={onClose}>Cancel</button>
+        <button ref={cancelButton} className="button button-secondary" disabled={busy} onClick={onClose}>Cancel</button>
         <button className="button button-danger" disabled={busy} onClick={confirm}>{busy && <Spinner />}Delete</button>
       </div>
     </Modal>

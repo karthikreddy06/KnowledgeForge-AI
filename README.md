@@ -18,6 +18,15 @@ Knowledge gets buried in documents, and plausible answers are costly to verify. 
 
 React, TypeScript, Vite, TanStack Query and Recharts provide the UI. FastAPI and SQLAlchemy coordinate PostgreSQL, Qdrant, Sentence Transformers and host Ollama. PostgreSQL holds files' metadata, chunks, conversations and the active-generation pointer. Qdrant stores normalized 384-dimensional vectors. The local Compose profile serves the app through Nginx and reuses the host model cache. [Architecture and sequence diagrams](docs/ARCHITECTURE.md)
 
+```mermaid
+flowchart LR
+    Browser[React workspace] --> API[FastAPI]
+    API --> SQL[(PostgreSQL)]
+    API --> Vector[(Qdrant)]
+    API --> Models[CPU MiniLM and local Ollama]
+    API --> Lab[Isolated evaluation corpus and reports]
+```
+
 Semantic retrieval uses cosine scoring, while BM25 matches identifier tokens and text. RRF combines their ranked result lists. The cross-encoder rescores a bounded candidate prefix. Chat sends excerpt candidates to Ollama as untrusted evidence, accepts structured selection IDs, validates them and then assembles the answer from exact excerpts. Reference validity and factual entailment are separate properties.
 
 ## Observed benchmark
@@ -31,7 +40,7 @@ The frozen fictional fixture has 12 documents and 48 independently labeled quest
 | Hybrid RRF | 0.276 | 0.976 | 0.976 | 0.912 | 0.916 | 22.49 ms |
 | Hybrid + reranker | 0.286 | 1.000 | 1.000 | 0.988 | 0.987 | 150.75 ms |
 
-Every checked reference resolved in this run, but only one of two sampled unanswerable questions abstained per method. The result illustrates the relevance–latency trade-off and the difference between citation validity and answer sufficiency. [Methodology](docs/EVALUATION.md) · [JSON](evaluation/results/meridian-k5.json) · [CSV](evaluation/results/meridian-k5.csv)
+Every checked reference resolved in the original run, while only one of two sampled unanswerable questions abstained per method. Phase 4 raised that to two of two on the same sample and improved independent holdout abstention from 4/11 to 9/11 with reranking. Retrieved rankings and sampled answerable outputs stayed unchanged on the frozen run. [Methodology](docs/EVALUATION.md) · [JSON](evaluation/results/meridian-k5.json) · [CSV](evaluation/results/meridian-k5.csv)
 
 ## Run locally
 
@@ -70,3 +79,5 @@ Live tests require PostgreSQL, Qdrant, Ollama and cached models. The Chrome work
 Scanned PDFs require OCR before uploading. Chat returns extractive answers, and validated text is released after evidence selection. Source authenticity and factual entailment still require judgment. The benchmark is small and fictional. Authentication, per-user authorization and parser isolation would be prerequisites for public deployment. Future work includes external OCR integration, broader independent benchmarks and improved abstention for semantically related but insufficient evidence.
 
 [Backup procedure](docs/CLEANUP.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Interview preparation](docs/INTERVIEW_PREPARATION.md) · [Project progress](docs/PROGRESS.md)
+
+For post-publication verification, backup restoration and storage measurements, see [Phase 4 verification](docs/PHASE4.md), [Backup](docs/BACKUP.md) and [Storage](docs/STORAGE.md).
